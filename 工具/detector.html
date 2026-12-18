@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>相机读数 · 2U 环境</title><style>
+*{box-sizing:border-box}body{margin:0 auto;padding:28px 4vw 50px;max-width:1480px;background:#080f17;color:#e6eef5;font:15px/1.65 "Microsoft YaHei",sans-serif}header,footer,section{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}small,label{font:13px/1.7 "Consolas","Microsoft YaHei",sans-serif;color:#94b4c5;letter-spacing:.03em}label b,b{color:#62e1c8}h1{letter-spacing:.01em;margin:3px 0;font-size:25px}button,.choose{border:1px solid #395361;border-radius:8px;padding:7px 14px;background:#152837;color:#cce9f7;cursor:pointer;font:14px "Microsoft YaHei"}button:hover,.choose:hover{border-color:#62e1c8}section{margin:18px 0 10px}canvas{display:block;width:100%;height:auto;background:black;cursor:crosshair;border:1px solid #294354}footer{margin:10px 0}p{max-width:94ch;color:#9db5c4;font-size:13px}input[type=range]{accent-color:#62e1c8;vertical-align:middle}#status{color:#ffb779}#point{color:#d1e5fa}
+</style>
+<header><div><small>VLEO-01　 /　RAW　 /　模拟观测</small><h1>单色相机读数</h1></div><div><button id="prev">上一帧</button> <button id="next">下一帧</button> <label class="choose">打开多帧 .npz<input hidden id="pick" type="file" multiple accept=".npz"></label></div></header>
+<section><small id="fid"></small><label>显示增益　<input type="range" min="0.5" max="8" step=".1" value="2" id="gain">　<b id="factor"></b></label><label><input type="checkbox" checked id="gamma"> 平方根显示</label><small id="point">移动指针读取像素</small></section>
+<canvas id="screen" width="__W__" height="__H__"></canvas>
+<footer><small id="stats"></small><small>DN 是 ADC 量化后的数字读数</small></footer><div id="status" role="alert"></div>
+<p>已内嵌首个有效帧。选择同一批次“观测 / 相机”内的多个 .npz 文件即可逐帧查看。显示增益和平方根映射只改变预览亮度，指针读数保持原始 DN。脚本在本机读取，不上传任何文件。</p>
+<p>本页展示由轨迹、相机姿态和地表图层推算的开发样例。底图含 NASA Blue Marble 和 ESA WorldCover 2021 合成数据，云量来自 NASA GIBS 日产品。像元采样间距不等于地物真实可辨分辨率，合成图没有绝对辐射定标。</p>
+<script>
+const $=k=>document.getElementById(k),canvas=$('screen'),ctx=canvas.getContext('2d'),W=__W__,H=__H__,topDN=__TOP__;
+let pixels=new Uint16Array(Uint8Array.from(atob('__DN__'),x=>x.charCodeAt(0)).buffer),files=[],i=0,seq=0;
+const frameCRC=__FRAMES__;
+const lookup=Uint32Array.from({length:256},(_,k)=>{let c=k;for(let p=0;p<8;p++)c=(c>>>1)^((c&1)?0xedb88320:0);return c>>>0});
+function crc(bytes){let v=0xffffffff;for(const x of bytes)v=(v>>>8)^lookup[(v^x)&255];return (v^0xffffffff)>>>0}
+function draw(){
+ let g=+$('gain').value,sq=$('gamma').checked,o=ctx.createImageData(W,H),lut=new Uint8Array(topDN+1),min=topDN,max=0,sum=0,sat=0;
+ for(let k=0;k<=topDN;k++){let v=Math.min(1,g*k/topDN);lut[k]=Math.round(255*(sq?Math.sqrt(v):v))}
+ for(let j=0;j<pixels.length;j++){let n=pixels[j],p=j*4;min=Math.min(min,n);max=Math.max(max,n);sum+=n;if(n>=topDN)sat++;o.data[p]=o.data[p+1]=o.data[p+2]=lut[n];o.data[p+3]=255}
+ ctx.putImageData(o,0,0);$('factor').textContent=g.toFixed(1)+'×';
+ $('stats').textContent=W+' × '+H+'　/　范围 '+min+' – '+max+' DN　/　均值 '+(sum/pixels.length).toFixed(1)+'　/　饱和 '+(sat*100/pixels.length).toFixed(3)+'%';
+ $('fid').textContent=files.length?(i+1)+' / '+files.length+'　'+files[i].name:'__FILE__　 /　首帧';
+ $('prev').disabled=!files.length||i===0;$('next').disabled=i+1>=files.length;
+}
+async function load(n,list=files){
+ if(n<0||n>=list.length)return;
+ let id=++seq;
+ $('status').textContent='正在读取 '+list[n].name+'，下方保留上一帧。';
+ try{
+ let f=list[n];if(f.size>W*H*3+4096)throw Error('文件过大');
+ if(f.size<30)throw Error('文件不完整，请重新选择本次导出的相机原始帧');
+ let buf=await f.arrayBuffer(),v=new DataView(buf),u=k=>v.getUint16(k,true),b=k=>v.getUint32(k,true);
+ if(b(0)!==0x04034b50||u(8)!==8||new TextDecoder().decode(buf.slice(30,30+u(26)))!=='dn.npy')throw Error('请选择相机目录中的原始 .npz 文件');
+ let off=30+u(26)+u(28),len=b(18);if(len===4294967295)len=b(30+u(26)+12);
+ if(!Number.isSafeInteger(len)||len<1||off+len>buf.byteLength)throw Error('相机文件长度异常');
+ let stream=new Blob([buf.slice(off,off+len)]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+ let reader=stream.getReader(),data=new Uint8Array(W*H*2+4096),p=0;
+ for(;;){let {value,done}=await reader.read();if(done)break;if(p+value.byteLength>data.length){reader.cancel();throw Error('读数矩阵超出尺寸')}data.set(value,p);p+=value.byteLength}
+ let z=10+data[8]+256*data[9],head=new TextDecoder().decode(data.slice(0,z));
+ if(p-z!==W*H*2||!head.includes('NUMPY')||!head.includes('<u2')||!head.includes('('+H+', '+W+')'))throw Error('相机尺寸或数据类型不符');
+ if(crc(data.subarray(0,p))!==b(14))throw Error('读数校验失败，文件可能损坏');
+ if(frameCRC[f.name]!==crc(data.subarray(z,p)))throw Error('与本次导出不匹配，请从同一目录下的“观测 / 相机”重新选择原始帧');
+ if(id!==seq)return;pixels=new Uint16Array(data.buffer,z,W*H);files=list;i=n;
+ $('status').textContent='';$('point').textContent='移动指针读取像素';draw()
+ }catch(e){
+  if(id!==seq)return;
+  const m=/[\u4e00-\u9fff]/.test(e.message)?e.message:'文件损坏或浏览器不支持解压，请使用新版 Edge 或 Chrome';
+  $('status').textContent='无法显示 '+list[n].name+'。'+m+'。当前仍显示上一有效帧。'
+ }
+}
+$('prev').onclick=()=>load(i-1);$('next').onclick=()=>load(i+1);$('pick').onchange=e=>{let selected=[...e.target.files].sort((a,b)=>a.name.localeCompare(b.name));e.target.value='';load(0,selected)};
+$('gain').oninput=$('gamma').onchange=draw;
+canvas.onpointermove=e=>{let r=canvas.getBoundingClientRect(),x=Math.max(0,Math.min(W-1,Math.floor(W*(e.clientX-r.x)/r.width))),y=Math.max(0,Math.min(H-1,Math.floor(H*(e.clientY-r.y)/r.height)));$('point').textContent='u '+x+'　v '+y+'　/　'+pixels[y*W+x]+' DN'};
+draw()
+</script></html>

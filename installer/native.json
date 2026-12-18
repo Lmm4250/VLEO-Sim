@@ -1,0 +1,815 @@
+{
+ "inputs": {
+  "MSIS21": {
+   "hash": "4b2ef2e9989681d3d5c1eade0c7f91f2050e839b4492d56ba9de21231d635fd8",
+   "size": 187863,
+   "link": "https://map.nrl.navy.mil/map/pub/nrl/NRLMSIS/NRLMSIS2.1/nrlmsis2.1.zip",
+   "suffix": ".zip"
+  },
+  "MSIS00": {
+   "hash": "152e5b9ea2966720f945fa4aa8308dd31433d2753236ae75505eee57ae4bb10f",
+   "size": 32819,
+   "link": "https://codeload.github.com/magnific0/nrlmsise-00/zip/a5f81be6c8802e9014f94457b41d3484673e0bfb",
+   "suffix": ".zip"
+  },
+  "HWM14": {
+   "hash": "165839cf8162dba98b0107f428cdc591d833137e957fc192135e8ef136415e0d",
+   "size": 225351,
+   "link": "https://codeload.github.com/jacobwilliams/HWM14/zip/54b6243b622cba115299e1fbcaa1e1d3dec795b1",
+   "suffix": ".zip"
+  },
+  "IRI2020": {
+   "hash": "c20ad4b4ca4cd52f96f7c85ede4941042752223fbe9c1ba7dc586ffbcbf96664",
+   "size": 1790241,
+   "link": "https://irimodel.org/IRI-2020/00_iri.zip",
+   "suffix": ".zip"
+  },
+  "IGRF14": {
+   "hash": "8f8d88403028fc4ee92c4f38d97b46e0a87e2cfc496045b43c9e26c1d6b0903c",
+   "size": 42411,
+   "link": "https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt",
+   "suffix": ".txt"
+  },
+  "NASA42": {
+   "hash": "af630fe436838da5bb47c125629a819145d4141655c7ed234542ee69bacce0f9",
+   "size": 335188575,
+   "link": "https://codeload.github.com/ericstoneking/42/zip/df4fbdf5bf75557a06b9dd3aeb8693b98392e334",
+   "suffix": ".zip"
+  },
+  "WinLibs": {
+   "hash": "c406a22f8cac82559a3a1d96b62ff603f666499fb5ff4784e87b4eb6fa37dede",
+   "size": 272877601,
+   "link": "https://github.com/brechtsanders/winlibs_mingw/releases/download/16.1.0posix-14.0.0-ucrt-r4/winlibs-x86_64-posix-seh-gcc-16.1.0-mingw-w64ucrt-14.0.0-r4.zip",
+   "suffix": ".zip"
+  }
+ },
+ "take": [
+  [
+   "MSIS21",
+   "msis21.parm",
+   "KSP-RO/GameData/VLEOOrbitLab/PluginData/msis21.parm",
+   "final"
+  ],
+  [
+   "MSIS21",
+   "nrlmsis2.1_license..txt",
+   "KSP-RO/nrlmsis2.1_license.txt",
+   "final"
+  ],
+  [
+   "MSIS00",
+   "nrlmsise-00-a5f81be6c8802e9014f94457b41d3484673e0bfb/nrlmsise-00.c",
+   "nrlmsise00/nrlmsise-00.c",
+   "source"
+  ],
+  [
+   "MSIS00",
+   "nrlmsise-00-a5f81be6c8802e9014f94457b41d3484673e0bfb/nrlmsise-00.h",
+   "nrlmsise00/nrlmsise-00.h",
+   "source"
+  ],
+  [
+   "MSIS00",
+   "nrlmsise-00-a5f81be6c8802e9014f94457b41d3484673e0bfb/nrlmsise-00_data.c",
+   "nrlmsise00/nrlmsise-00_data.c",
+   "source"
+  ],
+  [
+   "HWM14",
+   "HWM14-54b6243b622cba115299e1fbcaa1e1d3dec795b1/dwm07b104i.dat",
+   "KSP-RO/GameData/VLEOOrbitLab/PluginData/dwm07b104i.dat",
+   "final"
+  ],
+  [
+   "HWM14",
+   "HWM14-54b6243b622cba115299e1fbcaa1e1d3dec795b1/gd2qd.dat",
+   "KSP-RO/GameData/VLEOOrbitLab/PluginData/gd2qd.dat",
+   "final"
+  ],
+  [
+   "HWM14",
+   "HWM14-54b6243b622cba115299e1fbcaa1e1d3dec795b1/hwm123114.bin",
+   "KSP-RO/GameData/VLEOOrbitLab/PluginData/hwm123114.bin",
+   "final"
+  ],
+  [
+   "HWM14",
+   "HWM14-54b6243b622cba115299e1fbcaa1e1d3dec795b1/src/alf.f90",
+   "HWM14/src/alf.f90",
+   "source"
+  ],
+  [
+   "HWM14",
+   "HWM14-54b6243b622cba115299e1fbcaa1e1d3dec795b1/src/dwm.f90",
+   "HWM14/src/dwm.f90",
+   "source"
+  ],
+  [
+   "HWM14",
+   "HWM14-54b6243b622cba115299e1fbcaa1e1d3dec795b1/src/gd2qdc.f90",
+   "HWM14/src/gd2qdc.f90",
+   "source"
+  ],
+  [
+   "HWM14",
+   "HWM14-54b6243b622cba115299e1fbcaa1e1d3dec795b1/src/hwm.f90",
+   "HWM14/src/hwm.f90",
+   "source"
+  ],
+  [
+   "HWM14",
+   "HWM14-54b6243b622cba115299e1fbcaa1e1d3dec795b1/src/hwm14.f90",
+   "HWM14/src/hwm14.f90",
+   "source"
+  ],
+  [
+   "HWM14",
+   "HWM14-54b6243b622cba115299e1fbcaa1e1d3dec795b1/src/hwm14_utilities.f90",
+   "HWM14/src/hwm14_utilities.f90",
+   "source"
+  ],
+  [
+   "HWM14",
+   "HWM14-54b6243b622cba115299e1fbcaa1e1d3dec795b1/src/qwm.f90",
+   "HWM14/src/qwm.f90",
+   "source"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/00readme.txt",
+   "工具/IRI2020/00readme.txt",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ccir11.asc",
+   "工具/IRI2020/ccir11.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ccir12.asc",
+   "工具/IRI2020/ccir12.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ccir13.asc",
+   "工具/IRI2020/ccir13.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ccir14.asc",
+   "工具/IRI2020/ccir14.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ccir15.asc",
+   "工具/IRI2020/ccir15.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ccir16.asc",
+   "工具/IRI2020/ccir16.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ccir17.asc",
+   "工具/IRI2020/ccir17.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ccir18.asc",
+   "工具/IRI2020/ccir18.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ccir19.asc",
+   "工具/IRI2020/ccir19.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ccir20.asc",
+   "工具/IRI2020/ccir20.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ccir21.asc",
+   "工具/IRI2020/ccir21.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ccir22.asc",
+   "工具/IRI2020/ccir22.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/cira.for",
+   "IRI2020/cira.for",
+   "source"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/dgrf1945.dat",
+   "工具/IRI2020/dgrf1945.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/dgrf1950.dat",
+   "工具/IRI2020/dgrf1950.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/dgrf1955.dat",
+   "工具/IRI2020/dgrf1955.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/dgrf1960.dat",
+   "工具/IRI2020/dgrf1960.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/dgrf1965.dat",
+   "工具/IRI2020/dgrf1965.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/dgrf1970.dat",
+   "工具/IRI2020/dgrf1970.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/dgrf1975.dat",
+   "工具/IRI2020/dgrf1975.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/dgrf1980.dat",
+   "工具/IRI2020/dgrf1980.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/dgrf1985.dat",
+   "工具/IRI2020/dgrf1985.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/dgrf1990.dat",
+   "工具/IRI2020/dgrf1990.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/dgrf1995.dat",
+   "工具/IRI2020/dgrf1995.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/dgrf2000.dat",
+   "工具/IRI2020/dgrf2000.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/dgrf2005.dat",
+   "工具/IRI2020/dgrf2005.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/dgrf2010.dat",
+   "工具/IRI2020/dgrf2010.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/dgrf2015.dat",
+   "工具/IRI2020/dgrf2015.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/dgrf2020.dat",
+   "工具/IRI2020/dgrf2020.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/igrf.for",
+   "IRI2020/igrf.for",
+   "source"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/igrf2025.dat",
+   "工具/IRI2020/igrf2025.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/igrf2025s.dat",
+   "工具/IRI2020/igrf2025s.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/iridreg.for",
+   "IRI2020/iridreg.for",
+   "source"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/iriflip.for",
+   "IRI2020/iriflip.for",
+   "source"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/irifun.for",
+   "IRI2020/irifun.for",
+   "source"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/irisub.for",
+   "IRI2020/irisub.for",
+   "source"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/iritec.for",
+   "IRI2020/iritec.for",
+   "source"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/mcsat11.dat",
+   "工具/IRI2020/mcsat11.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/mcsat12.dat",
+   "工具/IRI2020/mcsat12.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/mcsat13.dat",
+   "工具/IRI2020/mcsat13.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/mcsat14.dat",
+   "工具/IRI2020/mcsat14.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/mcsat15.dat",
+   "工具/IRI2020/mcsat15.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/mcsat16.dat",
+   "工具/IRI2020/mcsat16.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/mcsat17.dat",
+   "工具/IRI2020/mcsat17.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/mcsat18.dat",
+   "工具/IRI2020/mcsat18.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/mcsat19.dat",
+   "工具/IRI2020/mcsat19.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/mcsat20.dat",
+   "工具/IRI2020/mcsat20.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/mcsat21.dat",
+   "工具/IRI2020/mcsat21.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/mcsat22.dat",
+   "工具/IRI2020/mcsat22.dat",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/rocdrift.for",
+   "IRI2020/rocdrift.for",
+   "source"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ursi11.asc",
+   "工具/IRI2020/ursi11.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ursi12.asc",
+   "工具/IRI2020/ursi12.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ursi13.asc",
+   "工具/IRI2020/ursi13.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ursi14.asc",
+   "工具/IRI2020/ursi14.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ursi15.asc",
+   "工具/IRI2020/ursi15.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ursi16.asc",
+   "工具/IRI2020/ursi16.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ursi17.asc",
+   "工具/IRI2020/ursi17.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ursi18.asc",
+   "工具/IRI2020/ursi18.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ursi19.asc",
+   "工具/IRI2020/ursi19.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ursi20.asc",
+   "工具/IRI2020/ursi20.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ursi21.asc",
+   "工具/IRI2020/ursi21.asc",
+   "final"
+  ],
+  [
+   "IRI2020",
+   "IRI-zip/ursi22.asc",
+   "工具/IRI2020/ursi22.asc",
+   "final"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Include/42.h",
+   "NASA42/upstream/Include/42.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Include/42defines.h",
+   "NASA42/upstream/Include/42defines.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Include/42gl.h",
+   "NASA42/upstream/Include/42gl.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Include/42glfw.h",
+   "NASA42/upstream/Include/42glfw.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Include/42glut.h",
+   "NASA42/upstream/Include/42glut.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Include/42types.h",
+   "NASA42/upstream/Include/42types.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Include/Ac.h",
+   "NASA42/upstream/Include/Ac.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Include/AcTypes.h",
+   "NASA42/upstream/Include/AcTypes.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Kit/Include/dcmkit.h",
+   "NASA42/upstream/Kit/Include/dcmkit.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Kit/Include/envkit.h",
+   "NASA42/upstream/Kit/Include/envkit.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Kit/Include/fswkit.h",
+   "NASA42/upstream/Kit/Include/fswkit.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Kit/Include/glkit.h",
+   "NASA42/upstream/Kit/Include/glkit.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Kit/Include/gmseckit.h",
+   "NASA42/upstream/Kit/Include/gmseckit.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Kit/Include/iokit.h",
+   "NASA42/upstream/Kit/Include/iokit.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Kit/Include/mathkit.h",
+   "NASA42/upstream/Kit/Include/mathkit.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Kit/Include/meshkit.h",
+   "NASA42/upstream/Kit/Include/meshkit.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Kit/Include/msis86kit.h",
+   "NASA42/upstream/Kit/Include/msis86kit.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Kit/Include/orbkit.h",
+   "NASA42/upstream/Kit/Include/orbkit.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Kit/Include/sigkit.h",
+   "NASA42/upstream/Kit/Include/sigkit.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Kit/Include/sphkit.h",
+   "NASA42/upstream/Kit/Include/sphkit.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Kit/Include/texkit.h",
+   "NASA42/upstream/Kit/Include/texkit.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Kit/Include/timekit.h",
+   "NASA42/upstream/Kit/Include/timekit.h",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Kit/Source/dcmkit.c",
+   "NASA42/upstream/Kit/Source/dcmkit.c",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Kit/Source/fswkit.c",
+   "NASA42/upstream/Kit/Source/fswkit.c",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Kit/Source/mathkit.c",
+   "NASA42/upstream/Kit/Source/mathkit.c",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Kit/Source/sigkit.c",
+   "NASA42/upstream/Kit/Source/sigkit.c",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Model/Skymap07.txt",
+   "工具/NASA42/upstream/Model/Skymap07.txt",
+   "final"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Source/42actuators.c",
+   "NASA42/upstream/Source/42actuators.c",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Source/42jitter.c",
+   "NASA42/upstream/Source/42jitter.c",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/Source/42sensors.c",
+   "NASA42/upstream/Source/42sensors.c",
+   "source"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/License/Credits.txt",
+   "许可与对应源码/NASA42/Credits.txt",
+   "final"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/License/HowToCite.txt",
+   "许可与对应源码/NASA42/HowToCite.txt",
+   "final"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/License/NASA Open Source Software Agreement.pdf",
+   "许可与对应源码/NASA42/NASA Open Source Software Agreement.pdf",
+   "final"
+  ],
+  [
+   "NASA42",
+   "42-df4fbdf5bf75557a06b9dd3aeb8693b98392e334/License/Prominent Copyright Notice.txt",
+   "许可与对应源码/NASA42/Prominent Copyright Notice.txt",
+   "final"
+  ],
+  [
+   "MSIS00",
+   "nrlmsise-00-a5f81be6c8802e9014f94457b41d3484673e0bfb/README.md",
+   "许可与对应源码/MSIS00/README.md",
+   "final"
+  ],
+  [
+   "HWM14",
+   "HWM14-54b6243b622cba115299e1fbcaa1e1d3dec795b1/README.txt",
+   "许可与对应源码/HWM14/README.txt",
+   "final"
+  ],
+  [
+   "MSIS21",
+   "readme.txt",
+   "许可与对应源码/MSIS21/readme.txt",
+   "final"
+  ]
+ ],
+ "outputs": {
+  "KSP-RO/GameData/VLEOOrbitLab/PluginData/msis21.parm": "a322a749f368e73117dd20f3fdcf7389dabc5509f4c27073cc5580999381b508",
+  "KSP-RO/nrlmsis2.1_license.txt": "46352d9b1303b64d2e73d60e24d2939eccd1496c911b4e39b71fc7b3d5b8dd92",
+  "KSP-RO/GameData/VLEOOrbitLab/PluginData/dwm07b104i.dat": "f2b8eff002d55b0f6d49d202c73b7a9cb6685f2c6bb57f1291a2adc7aa07cf4f",
+  "KSP-RO/GameData/VLEOOrbitLab/PluginData/gd2qd.dat": "6bb1f2384e30b409240ee92c32726ed2a3d73eb550c05e0969d1178032319804",
+  "KSP-RO/GameData/VLEOOrbitLab/PluginData/hwm123114.bin": "6e445f8337c7efc815b7ff7f9f967d8a9a16b469d93df9c46e54930553beb906",
+  "工具/IRI2020/00readme.txt": "88086cf260babb59738fa8e43f85f516220d22be59ee40a0c7f97c7dd34e38e3",
+  "工具/IRI2020/ccir11.asc": "56646023cabd38a6cebe94f529d3cabba15f22cae02ec0ee84758b26938fe87e",
+  "工具/IRI2020/ccir12.asc": "a2e9b7a462c30830251d94de4b3e18f761ac655e019a07ac286e88e36ad92761",
+  "工具/IRI2020/ccir13.asc": "ab849d91a7801791dd5d9866512b5a257a713650bd940a761cbdddd90b876ddb",
+  "工具/IRI2020/ccir14.asc": "8ee15c4f27544c041a70d33c89fa117874a815b4848ffd0dbc344813aeaef37e",
+  "工具/IRI2020/ccir15.asc": "a169404dd1f1d9ec14e24cccd3d1d20729412f04fb935d16612800b35bc8075c",
+  "工具/IRI2020/ccir16.asc": "361660d44a8503c9e9004a783fc7a6e61fad24e5fb8fdc00b93fc5f6ce720b66",
+  "工具/IRI2020/ccir17.asc": "c80d0fd0e9eb53dc65e3db96231c9cbac23f7471e9f864bee878f3000c49690d",
+  "工具/IRI2020/ccir18.asc": "7e07ae4a6e05e9eea0b3d8a4e8ecf590cdb1c86db4d79ab4792afd929761a989",
+  "工具/IRI2020/ccir19.asc": "8c34980f9933c846f3449d5df2543e0c808929f321c01164d82b4c249b4c002c",
+  "工具/IRI2020/ccir20.asc": "d1211c10e5d3e6e12dd6cbfef20711d171577df03d5424dbd60c1ac6a34a8be8",
+  "工具/IRI2020/ccir21.asc": "8195a69009eb02806f22cd3614cf44e01f60177fae335450de12c717f1af96a4",
+  "工具/IRI2020/ccir22.asc": "f16f33af514852942cf461d44446773854342bc806de428289fb0165c50db3ac",
+  "工具/IRI2020/dgrf1945.dat": "913ff48b46a6cfa414e3dfb80e664afb9573ca3a719ba434a6f55e0c2efb6595",
+  "工具/IRI2020/dgrf1950.dat": "87ec5831f954eaa599cc2dd7da46e2b015f3cc1d37a357b147d790aa8e7d47b1",
+  "工具/IRI2020/dgrf1955.dat": "8370c05a54f9498dc8acdd2baffa4ed958588bfc78fa70613bb9c082daa2b485",
+  "工具/IRI2020/dgrf1960.dat": "b3f8084dab53feb8db1116fb44d765869a52d205e9c3f14c1c00a831da623bc2",
+  "工具/IRI2020/dgrf1965.dat": "6ea81693d7a06c6ff0f369c136620a996f1b41176e9507c3c1f7ad7e12fc2d2c",
+  "工具/IRI2020/dgrf1970.dat": "ea9b67ca465fb043de3329d40b1101d9d2428c7c6485a798076f29defc3a3311",
+  "工具/IRI2020/dgrf1975.dat": "edb6cafa6ffc6b48d64d9f535c9773b90a6e06feef65ca476d8c1f97df820c71",
+  "工具/IRI2020/dgrf1980.dat": "c875491b9119e777c48a2122a9fe4d39fefd8be7d1eb2169d37633e159eeb8e4",
+  "工具/IRI2020/dgrf1985.dat": "bc724850882c7c85d4421ef1b0b32098c5454d596f05f29bd8d2c51610ebbce8",
+  "工具/IRI2020/dgrf1990.dat": "b0559b308114119021267f20e88a2f5dbad854c1603ad7bad3dca8ee46aed5a3",
+  "工具/IRI2020/dgrf1995.dat": "f5b61d5c5be00b152d5a51de07810a07a5577fb02270e251137a573045db5e87",
+  "工具/IRI2020/dgrf2000.dat": "6687126ad8f335f9bba07342c2aa46b5bb64554629c7f49919653c735fd554ab",
+  "工具/IRI2020/dgrf2005.dat": "4f120c6a5087835af145cc127cd031cb4484d6af9359b894bfee0f1f0a896809",
+  "工具/IRI2020/dgrf2010.dat": "2865196479d8b862e845a0960ef44db1ac03a26ba05cc65853bc355863e0599e",
+  "工具/IRI2020/dgrf2015.dat": "bfa50177d289f007736bbbd2a13e651c186ac1cdbf05f1b9a56f3c703f79b114",
+  "工具/IRI2020/dgrf2020.dat": "3822a55c55fb6d328560adc5426946050619e20b9b611be0daacc682edf1a538",
+  "工具/IRI2020/igrf2025.dat": "7425c5167771bfd88b2eff7b806dfe30d9b1e9136f2cabe156f14b85d27448af",
+  "工具/IRI2020/igrf2025s.dat": "2497a3ecc93be548bb6c40dbc605d4e160b583a7fbcaf05a8a0f37e116702ed9",
+  "工具/IRI2020/mcsat11.dat": "9d36bf808e1113e7435c21bafd834bc7bbe940bb7052fa2efb3cc317e71fbdd7",
+  "工具/IRI2020/mcsat12.dat": "817d497c4bcd320f35f09015dc85a3a4bfeb13bda3052617221f5b3aa424e705",
+  "工具/IRI2020/mcsat13.dat": "471a34eaa8a8737a20eeb42977fa4e0911a77b9ec3f2ff04455e4c5de5343034",
+  "工具/IRI2020/mcsat14.dat": "0c9a13d794e138c7542f024d5df21da5aa4777474df51dbf8f4f893e94fadeae",
+  "工具/IRI2020/mcsat15.dat": "4e8e9a70f924644d5c7eed32a81ab3481a491f837c3c012a70c323c02a2ed51b",
+  "工具/IRI2020/mcsat16.dat": "60e25460d812934e76cee276cc2099c96ba9095b18526a54b0b5510bedd92ce9",
+  "工具/IRI2020/mcsat17.dat": "0682e61a2cd97ce43e8ffaf4458c0e787e506a7219b8d7f1a7fd93c02ea0c781",
+  "工具/IRI2020/mcsat18.dat": "d8eb1e28369be391b88f5db7ed8292fdcd5b77ca88f0fa390f62d5a215a2ab2c",
+  "工具/IRI2020/mcsat19.dat": "474817324aa7db5f96a1e963d064024efc45b499a71d93dbc65b1cf23dbbf88d",
+  "工具/IRI2020/mcsat20.dat": "227bd477f78b9ea789e878cba2fd799e5e7822f1f711f856e6766d0eeb456faa",
+  "工具/IRI2020/mcsat21.dat": "58dc98bf52601f432c16ed57e75f5e871d50e5322132b52eb55f7bb3b31bb2b8",
+  "工具/IRI2020/mcsat22.dat": "3d29ecb4502b1edcdd8d39c9f2b4b260c2e83f3754f6c2faaa45b13dd4b38cd6",
+  "工具/IRI2020/ursi11.asc": "d5fc350415f79036118fbf96c538a66a2c0725922ceb6409603b991db13dc2f5",
+  "工具/IRI2020/ursi12.asc": "4acfeddc42a440e74b3277c347a6611e959523e420a8c6e14b0384a4fd6f8314",
+  "工具/IRI2020/ursi13.asc": "d1d122a20e17c0fcd95adea0efdd656c5185fc229c252408f6ea600dc6d6a74e",
+  "工具/IRI2020/ursi14.asc": "cf8c777ede1f35afaa29ada8f1cab12c7b3e5cd01bc9662a7ae5a72aec7b32f1",
+  "工具/IRI2020/ursi15.asc": "16904f87010e81eca4265b0caecc61bd49b54bc218fb663652e76d84c9ebbf8a",
+  "工具/IRI2020/ursi16.asc": "1c8173174a5167dc49d9ad639d97ad5fbe5d8e2a19fcce7dd367778a1734d0a7",
+  "工具/IRI2020/ursi17.asc": "64c38500668c31c63cd548706b0e97017b78e6473435fb0ffccc32b6e6e223f0",
+  "工具/IRI2020/ursi18.asc": "4d3b81b25a4221d3535aee9a33ae588f9b51c2a4482c3c9f55588860e14e12e8",
+  "工具/IRI2020/ursi19.asc": "7bb1884406fd93ee55cb3bcf216af50b04a694ab4b10903400e273dada62fdb8",
+  "工具/IRI2020/ursi20.asc": "851502b6c24828b2ecf50efe9d4e7bf7239f4a131bfb03619c993a962cfccf67",
+  "工具/IRI2020/ursi21.asc": "dae9d94ce7b434c088fb8d5f4ccd1d2d3f797cc7c5cca8a699ceb6b0cc17bb9e",
+  "工具/IRI2020/ursi22.asc": "86085d89cccb8f7b8f9318925c689bafb238aa00a3d816f6ff5d94b29d63a151",
+  "工具/NASA42/upstream/Model/Skymap07.txt": "c634fa09aa30782b3d419ec03f8c633ac040af894d2e86c3725afbb49f487796",
+  "KSP-RO/VLEO42_x64.dll": "237530724a50f8a85fa25c77a360dc965f5864db9bf1a64f351201e45f2fbc21",
+  "KSP-RO/VLEOAtmosphere_x64.dll": "e4f418ac2f652f7f465c56e351e0a915e0139a2f9f49e08004ad091bf0f35552",
+  "KSP-RO/VLEOEarth_x64.dll": "c989ad332cd73339aafd0b9c2f41cd1cfdff55c7c4a4803f1ab6c233c281febb",
+  "KSP-RO/VLEOVleo_x64.dll": "57e47e6617c79e84a28c54b71e5b1350c073957be4a190bfbd55184dbf2a15bd",
+  "KSP-RO/VLEOWind_x64.dll": "d6ec73766ee7249bbf55a765fbaea5d8a485dc62633c95c4a9023db781afb0aa",
+  "KSP-RO/nrlmsis21.dll": "5f750f8d99c14596a1de2e86a7103312124e58d510565ced3bf2770730d91917",
+  "工具/IRI2020/VLEOIRI.exe": "4cfbc750039ae9058b91049c1b33f0e238ce12cecd81c8495446ee6a225b8fa0",
+  "许可与对应源码/NASA42/Credits.txt": "2883714bd53de2d5300c4629f49447b652a72b5e4a13fe4378a1e60759e8af86",
+  "许可与对应源码/NASA42/HowToCite.txt": "1583dcb916db657690002445a7329c486bfb0941949c8bc470a0fd5d5cf4cd6c",
+  "许可与对应源码/NASA42/NASA Open Source Software Agreement.pdf": "66b5c0efc2c3067c757a36bc2e0c14b9c9dc9237b8f60590ad39b6db04ad5445",
+  "许可与对应源码/NASA42/Prominent Copyright Notice.txt": "30c3c9e4baf028d74425175810617763d70f0ccf9223f0608deb469d116e0757",
+  "许可与对应源码/MSIS00/README.md": "febb604bd186e3746ba6c292c34ba1738ca3f53b77f18a78a6a491fff788ec6f",
+  "许可与对应源码/HWM14/README.txt": "14b6e5e48d346ff034e2f6bfd7f26dc550945c9b90ad9661c7710e721ac89b15",
+  "许可与对应源码/MSIS21/readme.txt": "b8ae4fb9f5399597812a84ed6acd212cb9c8851aac8e3c4454f8731637323b47"
+ }
+}

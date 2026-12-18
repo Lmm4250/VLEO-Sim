@@ -1,0 +1,1780 @@
+[
+ {
+  "file": "ModuleManager.zip",
+  "size": 66902,
+  "sha256": "c77188831a749c583d23243754782fc68f8ce80366f3f3008bd33ac5921607af",
+  "urls": [
+   "https://github.com/sarbian/ModuleManager/releases/download/v4.3.0/ModuleManager-4.3.0.zip"
+  ],
+  "upstream": [
+   [
+    "ModuleManager",
+    "4.3.0",
+    "CC-BY-SA"
+   ]
+  ]
+ },
+ {
+  "file": "Harmony2.zip",
+  "size": 359801,
+  "sha256": "51d63f6739eaf22f12ce9456adace54385520c67cc13735d5300d5aa15c79476",
+  "urls": [
+   "https://github.com/KSPModdingLibs/HarmonyKSP/releases/download/2.2.1.0/HarmonyKSP_2.2.1.0_for_KSP1.8%2B.zip"
+  ],
+  "upstream": [
+   [
+    "Harmony2",
+    "2.2.1.0",
+    "MIT"
+   ]
+  ]
+ },
+ {
+  "file": "KSPCommunityFixes.zip",
+  "size": 535663,
+  "sha256": "3b63c37d7da9ec0c93063374df1c7a365b02fa66ad6b033c7a2b6ae6ff18215e",
+  "urls": [
+   "https://github.com/KSPModdingLibs/KSPCommunityFixes/releases/download/1.41.1/KSPCommunityFixes_1.41.1.zip"
+  ],
+  "upstream": [
+   [
+    "KSPCommunityFixes",
+    "1:1.41.1",
+    "MIT"
+   ]
+  ]
+ },
+ {
+  "file": "ModularFlightIntegrator.zip",
+  "size": 13551,
+  "sha256": "5c9cb0656b2973936dc3cbf64117296c38420723ebdd4e5f801b13aa7474dfea",
+  "urls": [
+   "https://github.com/sarbian/ModularFlightIntegrator/releases/download/v1.3.0.0/ModularFlightIntegrator-1.3.0.0.zip"
+  ],
+  "upstream": [
+   [
+    "ModularFlightIntegrator",
+    "1.3.0.0",
+    "MIT"
+   ]
+  ]
+ },
+ {
+  "file": "ClickThroughBlocker.zip",
+  "size": 119444,
+  "sha256": "83bf6c3556a7d2c46634260100a535f1ccda99f83fc999c846b45a93c6369e3e",
+  "urls": [
+   "https://github.com/linuxgurugamer/ClickThroughBlocker/releases/download/2.1.10.23/ClickThroughBlocker-1.12.5-2.1.10.23.zip",
+   "https://spacedock.info/mod/1689/Click%20Through%20Blocker/download/2.1.10.23"
+  ],
+  "upstream": [
+   [
+    "ClickThroughBlocker",
+    "1:2.1.10.23",
+    "GPL-3.0"
+   ]
+  ]
+ },
+ {
+  "file": "ToolbarController.zip",
+  "size": 84136,
+  "sha256": "55507448ca506a52539d2b3fa543c2fe97373a39d3bcc34554c3d71bab24d125",
+  "urls": [
+   "https://github.com/linuxgurugamer/ToolbarControl/releases/download/0.1.9.15/ToolbarControl-1.12.5-0.1.9.15.zip",
+   "https://spacedock.info/mod/1931/ToolbarController/download/0.1.9.15"
+  ],
+  "upstream": [
+   [
+    "ToolbarController",
+    "1:0.1.9.15",
+    "GPL-3.0"
+   ]
+  ]
+ },
+ {
+  "file": "KSPBurst-Lite.zip",
+  "size": 549580,
+  "sha256": "b9c69d8d5161a7856829dd2845a4be2bde9676764caec1da2d4e278db7b47e5d",
+  "urls": [
+   "https://github.com/KSPModdingLibs/KSPBurst/releases/download/v1.7.4.15/KSPBurst_1.7.4.15.zip"
+  ],
+  "upstream": [
+   [
+    "KSPBurst-Lite",
+    "v1.7.4.15",
+    "unknown"
+   ]
+  ]
+ },
+ {
+  "file": "KSPBurst.zip",
+  "size": 407565874,
+  "sha256": "7a478961733855c2e8bdca9a88e8abc2ed4e43a20c8fa911d76de2ae209e13a5",
+  "urls": [
+   "https://github.com/KSPModdingLibs/KSPBurst/releases/download/v1.7.4.11/KSPBurst_Compiler_1.7.4.11.zip"
+  ],
+  "upstream": [
+   [
+    "KSPBurst",
+    "v1.7.4.11",
+    "unknown"
+   ]
+  ]
+ },
+ {
+  "file": "KerbalChangelog.zip",
+  "size": 18078,
+  "sha256": "1b657e1618fc732ab607db03a8ab2769ef9ce63b31f2d75a4234f732e5b48b26",
+  "urls": [
+   "https://github.com/HebaruSan/KerbalChangelog/releases/download/v1.4.2/KerbalChangelog.zip"
+  ],
+  "upstream": [
+   [
+    "KerbalChangelog",
+    "v1.4.2",
+    "MIT"
+   ]
+  ]
+ },
+ {
+  "file": "SerializationFix.zip",
+  "size": 14781,
+  "sha256": "8232add723a443545c729b5d48e36806ed90d70576030e29b2f7436dac2c9445",
+  "urls": [
+   "https://github.com/Phantomical/KSPSerializationFix/releases/download/v1.0.1/KSPSerializationFix.zip"
+  ],
+  "upstream": [
+   [
+    "SerializationFix",
+    "1.0.1",
+    "MIT"
+   ]
+  ]
+ },
+ {
+  "file": "ROUtils.zip",
+  "size": 46954,
+  "sha256": "3118abbe9cbf61cbaa6f395d3bf0786ed402a8eaa54833799869dd57fdc99d39",
+  "urls": [
+   "https://github.com/KSP-RO/ROUtils/releases/download/v1.2.0.0/ROUtils-v1.2.0.0.zip"
+  ],
+  "upstream": [
+   [
+    "ROUtils",
+    "v1.2.0.0",
+    "CC-BY-NC-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "TweakScaleRescaled-Redist.zip",
+  "size": 168563,
+  "sha256": "669199d6ec88eab5335ee96fc0066c6ac035edc332e079c627c636078847d38d",
+  "urls": [
+   "https://github.com/JonnyOThan/TweakScale/releases/download/3.3.2.1/TweakScale-3.3.2.1.zip",
+   "https://spacedock.info/mod/3514/TweakScale%20Rescaled/download/3.3.2.1"
+  ],
+  "upstream": [
+   [
+    "TweakScaleRescaled-Redist",
+    "3.3.2.1",
+    "CC-BY-NC-SA"
+   ]
+  ]
+ },
+ {
+  "file": "RealChute.zip",
+  "size": 2685540,
+  "sha256": "8204d2f98e2e73a9f525b4b613f211be9e329cb4a89d0259557859f1f0292070",
+  "urls": [
+   "https://github.com/ChrisViral/RealChute/releases/download/v1.4.10.1/RealChute_v1.4.10.1.zip"
+  ],
+  "upstream": [
+   [
+    "RealChute",
+    "v1.4.10.1",
+    "restricted"
+   ],
+   [
+    "RealChuteForStock",
+    "v1.4.10.1",
+    "restricted"
+   ]
+  ]
+ },
+ {
+  "file": "SolverEngines.zip",
+  "size": 45652,
+  "sha256": "8d270c10f85f3af809e3b785b2307d1613aa9e24daaa08716c3d26bbf450a468",
+  "urls": [
+   "https://github.com/KSP-RO/SolverEngines/releases/download/v3.15.0.0/SolverEngines_v3.15.0.0.zip"
+  ],
+  "upstream": [
+   [
+    "SolverEngines",
+    "v3.15.0.0",
+    "LGPL-2.1"
+   ]
+  ]
+ },
+ {
+  "file": "AdvancedJetEngine.zip",
+  "size": 670420,
+  "sha256": "7872c5a651bc09ff746c42d0ef8ee735de6af4d44a8ec7234eb994cd9a02627e",
+  "urls": [
+   "https://github.com/KSP-RO/AJE/releases/download/v2.20.1/Advanced_Jet_Engine_v2.20.1.zip"
+  ],
+  "upstream": [
+   [
+    "AdvancedJetEngine",
+    "v2.20.1",
+    "LGPL-2.0"
+   ]
+  ]
+ },
+ {
+  "file": "CommunityResourcePack.zip",
+  "size": 36328,
+  "sha256": "e6c264137c391bd96b2cdd996b163ec4d7f200eccee0b2555edaf8bae19db2ed",
+  "urls": [
+   "https://github.com/UmbraSpaceIndustries/CommunityResourcePack/releases/download/v112.0.1/CommunityResourcePack_112.0.1.zip"
+  ],
+  "upstream": [
+   [
+    "CommunityResourcePack",
+    "v112.0.1",
+    "CC-BY-NC-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "KerbalJointReinforcementContinued.zip",
+  "size": 24985,
+  "sha256": "d05a2ee61fce597623b18a7216cb57614b0788394c8b58c0aba9bf167e142c34",
+  "urls": [
+   "https://github.com/KSP-RO/Kerbal-Joint-Reinforcement-Continued/releases/download/v3.9.1.0/Kerbal-Joint-Reinforcement_v3.9.1.0.zip"
+  ],
+  "upstream": [
+   [
+    "KerbalJointReinforcementContinued",
+    "v3.9.1.0",
+    "GPL-3.0"
+   ]
+  ]
+ },
+ {
+  "file": "KSPTextureLoader.zip",
+  "size": 911910,
+  "sha256": "e431912830f8aabf432c9f842fa08297946a50fa135242e65ff880ea1d8d22f9",
+  "urls": [
+   "https://github.com/Phantomical/KSPTextureLoader/releases/download/v1.0.47/KSPTextureLoader.zip"
+  ],
+  "upstream": [
+   [
+    "KSPTextureLoader",
+    "1.0.47",
+    "MIT"
+   ]
+  ]
+ },
+ {
+  "file": "RealHeat.zip",
+  "size": 13064,
+  "sha256": "576662404f582aa1ce51a30280ee171cdec42dc6b786081c1c2ce6ed7453b336",
+  "urls": [
+   "https://github.com/KSP-RO/RealHeat/releases/download/v5.1/RealHeat_v5.1.zip"
+  ],
+  "upstream": [
+   [
+    "RealHeat",
+    "v5.1",
+    "CC-BY-SA"
+   ]
+  ]
+ },
+ {
+  "file": "SmokeScreen.zip",
+  "size": 29439,
+  "sha256": "a10162ad87ec4b58846a6863921a97bf1d4c19aa09bbf016b9d30d890db61bb1",
+  "urls": [
+   "https://github.com/sarbian/SmokeScreen/releases/download/v2.9.1.0/SmokeScreen-2.9.1.0.zip"
+  ],
+  "upstream": [
+   [
+    "SmokeScreen",
+    "2.9.1.0",
+    "BSD-2-clause"
+   ]
+  ]
+ },
+ {
+  "file": "Kopernicus.zip",
+  "size": 1055059,
+  "sha256": "d90708b45df0dc704fae806ec4117cceb1de3e5439776846fd1ac287924ed8fe",
+  "urls": [
+   "https://github.com/Kopernicus/Kopernicus/releases/download/release-257/Kopernicus-1.12.1-257.zip"
+  ],
+  "upstream": [
+   [
+    "Kopernicus",
+    "2:release-1.12.1-257",
+    "LGPL-3.0"
+   ]
+  ]
+ },
+ {
+  "file": "RealFuels.zip",
+  "size": 272783,
+  "sha256": "5e14f5bd87111380025a3bc93e4e3f84cbe9c9d19c1dd8c0d3212c12ab11cc1e",
+  "urls": [
+   "https://github.com/KSP-RO/RealFuels/releases/download/v15.16.1.0/RealFuels_v15.16.1.0.zip"
+  ],
+  "upstream": [
+   [
+    "RealFuels",
+    "1:v15.16.1.0",
+    "CC-BY-SA"
+   ]
+  ]
+ },
+ {
+  "file": "RealPlume.zip",
+  "size": 20225113,
+  "sha256": "1b30da749575f8d8e010d3aa0d985f32da197e0941f562dad07606c47f679e1a",
+  "urls": [
+   "https://github.com/KSP-RO/RealPlume/releases/download/v13.3.2/RealPlume_v13.3.2.zip"
+  ],
+  "upstream": [
+   [
+    "RealPlume",
+    "2:v13.3.2",
+    "CC-BY-NC-SA"
+   ]
+  ]
+ },
+ {
+  "file": "RealismOverhaul.zip",
+  "size": 19538975,
+  "sha256": "11dea71f7c2dc463757ac3af3459b17ccb835d931cc1c6c5145c5fb62a0b7494",
+  "urls": [
+   "https://github.com/KSP-RO/RealismOverhaul/releases/download/v18.0.0.0/RealismOverhaul-v18.0.0.0.zip"
+  ],
+  "upstream": [
+   [
+    "RealismOverhaul",
+    "v18.0.0.0",
+    "CC-BY-SA"
+   ]
+  ]
+ },
+ {
+  "file": "TexturesUnlimited.zip",
+  "size": 11117939,
+  "sha256": "51d5c2c8207ce9118ddeb712bfca46b956e226ed4e73260d520d5f2332e9a726",
+  "urls": [
+   "https://github.com/KSPModStewards/TexturesUnlimited/releases/download/1.6.4.30/TexturesUnlimited-1.6.4.30.zip"
+  ],
+  "upstream": [
+   [
+    "TexturesUnlimited",
+    "1.6.4.30",
+    "GPL-3.0"
+   ]
+  ]
+ },
+ {
+  "file": "ROLib.zip",
+  "size": 84484,
+  "sha256": "4f90337cca02b48790c8186d0fba993190b8e35214f1549e427e607980a07bc0",
+  "urls": [
+   "https://github.com/KSP-RO/ROLibrary/releases/download/v2.1.0.0/ROLib-v2.1.0.0.zip"
+  ],
+  "upstream": [
+   [
+    "ROLib",
+    "v2.1.0.0",
+    "CC-BY-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "RSSTextures16K.zip",
+  "size": 1937471967,
+  "sha256": "dd48314ffa9d70f9a164edb086bd24970465bcd139408220f7000ec87e419e6a",
+  "urls": [
+   "https://github.com/KSP-RO/RSS-Textures/releases/download/v18.6.1/16384.zip"
+  ],
+  "upstream": [
+   [
+    "RSSTextures16K",
+    "v18.6.1",
+    "CC-BY-NC-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "B9PartSwitch.zip",
+  "size": 124711,
+  "sha256": "57d5258b787e85b7fff56f4b52b7631561fda41012426b92bbe389e1b83f00e0",
+  "urls": [
+   "https://github.com/KSPModStewards/B9PartSwitch/releases/download/2.21.0.4/B9PartSwitch-1.12.5-2.21.0.4.zip"
+  ],
+  "upstream": [
+   [
+    "B9PartSwitch",
+    "v2.21.0.4",
+    "LGPL-3.0"
+   ]
+  ]
+ },
+ {
+  "file": "CustomPreLaunchChecks.zip",
+  "size": 10227,
+  "sha256": "1d2d355e59a6e32be4b551f90078090056638a30033258b1693a44a4ebf1cc04",
+  "urls": [
+   "https://github.com/KSP-RO/CustomPreLaunchChecks/releases/download/1.8.1.1/CustomPreLaunchChecks-1.8.1.1.zip"
+  ],
+  "upstream": [
+   [
+    "CustomPreLaunchChecks",
+    "1.8.1.1",
+    "MIT"
+   ]
+  ]
+ },
+ {
+  "file": "RealSolarSystem.zip",
+  "size": 77246227,
+  "sha256": "a92bcb4fbd88e0cfb6d295e2927f8a23df22a69c4e50e7d74b5e8fd4a6b2d5a9",
+  "urls": [
+   "https://github.com/KSP-RO/RealSolarSystem/releases/download/v20.2.0.0/RealSolarSystem_v20.2.0.0.zip"
+  ],
+  "upstream": [
+   [
+    "RealSolarSystem",
+    "v20.2.0.0",
+    "CC-BY-NC-SA"
+   ]
+  ]
+ },
+ {
+  "file": "KerbalKonstructs.zip",
+  "size": 6045103,
+  "sha256": "13916136f1cbc8631021ade9097c1eae86e16e30d8e6da966da23f264dc1781f",
+  "urls": [
+   "https://github.com/KSP-RO/Kerbal-Konstructs/releases/download/v1.12.3.0/KerbalKonstructs-v1.12.3.0.zip"
+  ],
+  "upstream": [
+   [
+    "KerbalKonstructs",
+    "v1.12.3.0",
+    "restricted"
+   ]
+  ]
+ },
+ {
+  "file": "Shabby.zip",
+  "size": 28874,
+  "sha256": "65a1bc1763c973623e6aad1452db913fb3ef1fb92d2854a199b95fdc71ba0031",
+  "urls": [
+   "https://github.com/KSPModdingLibs/Shabby/releases/download/0.4.2/Shabby.zip"
+  ],
+  "upstream": [
+   [
+    "Shabby",
+    "0.4.2",
+    "GPL-3.0"
+   ]
+  ]
+ },
+ {
+  "file": "ContractConfigurator.zip",
+  "size": 601502,
+  "sha256": "2bd4bcdc4e22d0d309cd26f6731b4a86151a589e906d5dd64145b63fa5f0b39d",
+  "urls": [
+   "https://github.com/KSP-RO/ContractConfigurator/releases/download/v2.14.0.0/ContractConfigurator_v2.14.0.0.zip"
+  ],
+  "upstream": [
+   [
+    "ContractConfigurator",
+    "v2.14.0.0",
+    "MIT"
+   ]
+  ]
+ },
+ {
+  "file": "FirespitterCore.zip",
+  "size": 30071403,
+  "sha256": "ce19d8abc5ef3343752146644f4f8baa25daae4f38124541399590d4156e87fc",
+  "urls": [
+   "https://github.com/snjo/Firespitter/releases/download/v7.17/Firespitter_7.17.zip"
+  ],
+  "upstream": [
+   [
+    "FirespitterCore",
+    "v7.17",
+    "restricted"
+   ],
+   [
+    "FirespitterResourcesConfig",
+    "v7.17",
+    "restricted"
+   ]
+  ]
+ },
+ {
+  "file": "Kerbalism.zip",
+  "size": 945100,
+  "sha256": "3545bfc7de00de8803c0e2d6f91ad463b428732d2129a73652e24fc5f87cbecf",
+  "urls": [
+   "https://github.com/Kerbalism/Kerbalism/releases/download/3.44/Kerbalism-Core_v3.44_for_KSP1.12.x.zip"
+  ],
+  "upstream": [
+   [
+    "Kerbalism",
+    "3.44",
+    "Unlicense"
+   ]
+  ]
+ },
+ {
+  "file": "Kerbalism-Config-RO.zip",
+  "size": 2276897,
+  "sha256": "680d9e2dea87c110c5dd8de120c682f12e03c6bd26ba8892404d5f5f52ce2248",
+  "urls": [
+   "https://github.com/KSP-RO/ROKerbalism/releases/download/v1.4.2.0/ROKerbalism-v1.4.2.0.zip"
+  ],
+  "upstream": [
+   [
+    "Kerbalism-Config-RO",
+    "v1.4.2.0",
+    "Unlicense"
+   ]
+  ]
+ },
+ {
+  "file": "KSPWheel.zip",
+  "size": 104426,
+  "sha256": "a43027382a9f4cf0179c2d9c3aac5bf718f8ec585a4a0b3f020113af5f774aeb",
+  "urls": [
+   "https://github.com/shadowmage45/KSPWheel/releases/download/0.16.14.33/KSPWheel-0.16.14.33.zip"
+  ],
+  "upstream": [
+   [
+    "KSPWheel",
+    "1:0.16.14.33",
+    "GPL-3.0"
+   ]
+  ]
+ },
+ {
+  "file": "Parallax-StockTextures.zip",
+  "size": 1849732618,
+  "sha256": "b78b8e65d1dc22c362a1e575ff43c3e84b4d62404ab254126dfd5417e7205817",
+  "urls": [
+   "https://github.com/Gameslinx/Tessellation/releases/download/2.0.8/Parallax_StockTextures-2.0.8.zip"
+  ],
+  "upstream": [
+   [
+    "Parallax-StockTextures",
+    "2.0.8",
+    "CC-BY-NC-ND-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "Parallax-StockScatterTextures.zip",
+  "size": 1173233326,
+  "sha256": "d418ba20725f9474a56cc9a9ce2e3e4a70e576cd30ad6caaf91fc040f56337e9",
+  "urls": [
+   "https://github.com/Gameslinx/Tessellation/releases/download/2.0.8/Parallax_ScatterTextures-2.0.8.zip"
+  ],
+  "upstream": [
+   [
+    "Parallax-StockScatterTextures",
+    "2.0.8",
+    "CC-BY-NC-ND-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "Parallax.zip",
+  "size": 2787587,
+  "sha256": "0a9d777d9978feb3c9c2374213cc25cb3a59abd1a6caf188a39e0ffbf0558794",
+  "urls": [
+   "https://github.com/Gameslinx/Tessellation/releases/download/2.0.8/Parallax-2.0.8.zip"
+  ],
+  "upstream": [
+   [
+    "Parallax",
+    "2.0.8",
+    "CC-BY-NC-ND-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "RealAntennas.zip",
+  "size": 154439,
+  "sha256": "536b68e10c7a83095f777d9b22e6364c4ff726ce5cbaa79dd6e9d16a4ea9ccf9",
+  "urls": [
+   "https://github.com/KSP-RO/RealAntennas/releases/download/v2.13.1.0/RealAntennas-v2.13.1.0.zip"
+  ],
+  "upstream": [
+   [
+    "RealAntennas",
+    "v2.13.1.0",
+    "CC-BY-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "RetractableLiftingSurface.zip",
+  "size": 8638,
+  "sha256": "97fe391cfdedb26348a966ff0fb5564bf38b854e54bd67b923e51f0baa1102aa",
+  "urls": [
+   "https://github.com/linuxgurugamer/RetractableLiftingSurface/releases/download/0.2.1.2/RetractableLiftingSurface-1.12.0-0.2.1.2.zip"
+  ],
+  "upstream": [
+   [
+    "RetractableLiftingSurface",
+    "0.2.1.2",
+    "MIT"
+   ]
+  ]
+ },
+ {
+  "file": "Scatterer-config.zip",
+  "size": 7321838,
+  "sha256": "750ded8ac546f852a1fe2abdb1be9837531cd149117bff86b433eb3462bc5ab8",
+  "urls": [
+   "https://github.com/LGhassen/Scatterer/releases/download/0.0878/Scatterer-0.0878.zip",
+   "https://spacedock.info/mod/141/Scatterer/download/0.0878"
+  ],
+  "upstream": [
+   [
+    "Scatterer-config",
+    "3:v0.0878",
+    "GPL-3.0"
+   ],
+   [
+    "Scatterer-sunflare",
+    "3:v0.0878",
+    "GPL-3.0"
+   ],
+   [
+    "Scatterer",
+    "3:v0.0878",
+    "GPL-3.0"
+   ]
+  ]
+ },
+ {
+  "file": "StagedAnimation.zip",
+  "size": 4792,
+  "sha256": "1f7ebc2e56f20d7ee8f2f84e23e2ed0d67c3f43d8d6f2b08895153ce66d51be2",
+  "urls": [
+   "https://github.com/KSP-RO/StagedAnimation/releases/download/v2.0/StagedAnimation.zip"
+  ],
+  "upstream": [
+   [
+    "StagedAnimation",
+    "v2.0",
+    "CC-BY-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "VenStockRevamp-Core.zip",
+  "size": 145971967,
+  "sha256": "bbf4fac6ab32b22a77b043310d2e8a87727085e386f41d2addc99417d3d26509",
+  "urls": [
+   "https://github.com/Kerbas-ad-astra/Stock-Revamp/releases/download/v1.16.0/VenStockRevamp-v1.16.0.zip"
+  ],
+  "upstream": [
+   [
+    "VenStockRevamp-Core",
+    "v1.16.0",
+    "CC-BY-4.0"
+   ],
+   [
+    "VenStockRevamp-NewParts",
+    "v1.16.0",
+    "CC-BY-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "BDAnimationModules.zip",
+  "size": 125521,
+  "sha256": "4373608bea817a26e9695cf04f2290e3aa4b2030cb615082ce40f5e79328b9ef",
+  "urls": [
+   "https://github.com/raidernick/BDAnimationModules/releases/download/v0.6.7.1/BDanim_v0.6.7.1.zip"
+  ],
+  "upstream": [
+   [
+    "BDAnimationModules",
+    "1:v0.6.7.1",
+    "CC-BY-SA-2.0"
+   ]
+  ]
+ },
+ {
+  "file": "CommunityCategoryKit.zip",
+  "size": 124455,
+  "sha256": "6002517ef5ac58b62c41cd392f3cc9d5beeaff630fab27ab46cd8b7c82065796",
+  "urls": [
+   "https://github.com/UmbraSpaceIndustries/CommunityCategoryKit/releases/download/v112.0.1/CommunityCategoryKit_112.0.1.zip"
+  ],
+  "upstream": [
+   [
+    "CommunityCategoryKit",
+    "v112.0.1",
+    "CC-BY-NC-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "CustomBarnKit.zip",
+  "size": 15266,
+  "sha256": "50e8c1e785f6ad59976e1c632640e660ff03f1a679ffb764b31012da74662c0b",
+  "urls": [
+   "https://github.com/sarbian/CustomBarnKit/releases/download/1.1.23.1/CustomBarnKit-1.1.23.1.zip"
+  ],
+  "upstream": [
+   [
+    "CustomBarnKit",
+    "1.1.23.1",
+    "MIT"
+   ]
+  ]
+ },
+ {
+  "file": "DistantObject.zip",
+  "size": 154251,
+  "sha256": "eb32c6ea9fc88a7ae14ed1ae582544316ae55a982782347474421db6d3ea7a2f",
+  "urls": [
+   "https://spacedock.info/mod/2274/Distant%20Object%20Enhancement%20/L/download/2.2.1.8"
+  ],
+  "upstream": [
+   [
+    "DistantObject",
+    "v2.2.1.8",
+    [
+     "GPL-2.0",
+     "restricted"
+    ]
+   ],
+   [
+    "DistantObject-default",
+    "v2.2.1.8",
+    "CC-BY-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "EnvironmentalVisualEnhancements.zip",
+  "size": 801470,
+  "sha256": "fe1ad45337f65976ae27001d629408b653ee75f7a88274a1621f6cedc3506ecc",
+  "urls": [
+   "https://github.com/LGhassen/EnvironmentalVisualEnhancements/releases/download/1.11.7.2/Environmental_Visual_Enhancements_Redux-1.11.7.2.zip",
+   "https://spacedock.info/mod/2631/Environmental%20Visual%20Enhancements%20Redux/download/1.11.7.2"
+  ],
+  "upstream": [
+   [
+    "EnvironmentalVisualEnhancements",
+    "3:1.11.7.2",
+    "MIT"
+   ]
+  ]
+ },
+ {
+  "file": "DepthMask.zip",
+  "size": 14444,
+  "sha256": "07947c3497218388753b67bfd5a2b245a47ba80cfe6f69f9c0e7b4a47fb51395",
+  "urls": [
+   "https://github.com/drewcassidy/KSP-DepthMask/releases/download/1.1.3/DepthMask-1.1.3.zip",
+   "https://spacedock.info/mod/2943/ModuleDepthMask/download/1.1.3"
+  ],
+  "upstream": [
+   [
+    "DepthMask",
+    "1.1.3",
+    "CC-BY-SA"
+   ]
+  ]
+ },
+ {
+  "file": "StockalikeStructures.zip",
+  "size": 8346171,
+  "sha256": "98bcf208f05939ff5c2e5d0d49c26b8f9a7a308e495c9cfb05037e0e3127b8cf",
+  "urls": [
+   "https://spacedock.info/mod/2061/Omega%27s%20Stockalike%20Structures:%20No%20Textures%20Required/download/0.0.12"
+  ],
+  "upstream": [
+   [
+    "StockalikeStructures",
+    "0.0.12",
+    "CC-BY-NC-ND-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "PatchManager.zip",
+  "size": 37959,
+  "sha256": "70b6315d92e5e0b2e3100372a08ce1e2c395192ac2ad6b988ea429e72a7712c8",
+  "urls": [
+   "https://github.com/linuxgurugamer/PatchManager/releases/download/0.0.17.8/PatchManager-1.12.5-0.0.17.8.zip"
+  ],
+  "upstream": [
+   [
+    "PatchManager",
+    "0.0.17.8",
+    "CC-BY-NC-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "PlanetShine.zip",
+  "size": 25923,
+  "sha256": "7a4db70261100b5509372bf5efa66343ba113d82918273d50be8747d0335e42b",
+  "urls": [
+   "https://github.com/PapaJoesSoup/ksp-planetshine/releases/download/0.2.6.6/PlanetShine.0.2.6.6_02222022.zip"
+  ],
+  "upstream": [
+   [
+    "PlanetShine",
+    "0.2.6.6",
+    "Apache-2.0"
+   ],
+   [
+    "PlanetShine-Config-Default",
+    "0.2.6.6",
+    "Apache-2.0"
+   ]
+  ]
+ },
+ {
+  "file": "ReStock.zip",
+  "size": 244556194,
+  "sha256": "f9059cce43348781d15074a16f31337adf371781b6be479c8947b3ecde6f4f51",
+  "urls": [
+   "https://github.com/PorktoberRevolution/ReStocked/releases/download/1.5.1/ReStock_1_5_1.zip"
+  ],
+  "upstream": [
+   [
+    "ReStock",
+    "1.5.1",
+    "restricted"
+   ]
+  ]
+ },
+ {
+  "file": "Resurfaced.zip",
+  "size": 1332793,
+  "sha256": "293badec52d4f8205fa8dab43f5b392c958e1eafb713af815e331a543be6d20b",
+  "urls": [
+   "https://github.com/Tantares/Resurfaced/releases/download/v1.3/resurfaced.zip"
+  ],
+  "upstream": [
+   [
+    "Resurfaced",
+    "v1.3",
+    "GPL-3.0"
+   ]
+  ]
+ },
+ {
+  "file": "RSS-CanaveralHD.zip",
+  "size": 44135002,
+  "sha256": "54a79ae73d2dee1a96bbdf3daf14c3d7fd2562fe6141f443ee77242b7eb05393",
+  "urls": [
+   "https://github.com/KSP-RO/RSS-CanaveralHD/releases/download/v1.0.1/RSS-CanaveralHD-v1.0.1.zip"
+  ],
+  "upstream": [
+   [
+    "RSS-CanaveralHD",
+    "v1.0.1",
+    "CC-BY-NC-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "SXTContinued.zip",
+  "size": 46151969,
+  "sha256": "9746f5a8e060c134cdcf487470e068b91e8e469a0ff596ded4df533e3f137790",
+  "urls": [
+   "https://github.com/linuxgurugamer/SXTContinued/releases/download/0.3.31.1/SXTContinued-1.12.0-0.3.31.1.zip",
+   "https://spacedock.info/mod/1030/SXTContinued/download/0.3.31.1"
+  ],
+  "upstream": [
+   [
+    "SXTContinued",
+    "2:0.3.31.1",
+    "CC-BY-NC-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "TundraSpaceCenter.zip",
+  "size": 32182440,
+  "sha256": "80c38009a505ef8ee2e07515cf9181f96e449e976d59a791a885dc03c84168b6",
+  "urls": [
+   "https://spacedock.info/mod/1831/Tundra's%20Space%20Center/download/2.0.2"
+  ],
+  "upstream": [
+   [
+    "TundraSpaceCenter",
+    "2.0.2",
+    "restricted"
+   ]
+  ]
+ },
+ {
+  "file": "Skopos.zip",
+  "size": 76744,
+  "sha256": "38fd7322c7c89e63221c4d4fce36ccb141596ff07d167fc998b9c70d57318ec4",
+  "urls": [
+   "https://github.com/mockingbirdnest/Skopos/releases/download/v1.2.0.0/Skopos-v1.2.0.0.zip"
+  ],
+  "upstream": [
+   [
+    "Skopos",
+    "v1.2.0.0",
+    "MIT"
+   ]
+  ]
+ },
+ {
+  "file": "ModularLaunchPads.zip",
+  "size": 56192047,
+  "sha256": "ff7931a094437a661432ed4fc4998462b7157caa0c289e3086176247fc18a958",
+  "urls": [
+   "https://github.com/AlphaMensae/Modular-Launch-Pads/releases/download/2.9.1/ModularLaunchPads_v2.9.1.zip",
+   "https://spacedock.info/mod/1767/AlphaMensae's%20Modular%20Launch%20Pads/download/2.9.1"
+  ],
+  "upstream": [
+   [
+    "ModularLaunchPads",
+    "2.9.1",
+    "CC-BY-NC-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "AtmosphereAutopilot.zip",
+  "size": 191965,
+  "sha256": "d1a127914308728d81eca9feca6cb2667689ca3123f07299dbfdb3f539cd412a",
+  "urls": [
+   "https://github.com/Boris-Barboris/AtmosphereAutopilot/releases/download/v1.6.1/AtmosphereAutopilot.zip"
+  ],
+  "upstream": [
+   [
+    "AtmosphereAutopilot",
+    "v1.6.1",
+    "GPL-3.0"
+   ]
+  ]
+ },
+ {
+  "file": "B9-PWings-Fork.zip",
+  "size": 2404125,
+  "sha256": "a6e5c36b2f4b4f097ed2186b607ba261c6dbc276809ad1478d8bc7c0f998e458",
+  "urls": [
+   "https://github.com/B9-Procedural-Wings/B9-PWings-Modified/releases/download/0.46.1/B9_Aerospace_ProceduralWings-1.12.5-0.46.1.zip"
+  ],
+  "upstream": [
+   [
+    "B9-PWings-Fork",
+    "3:0.46.1",
+    "CC-BY-NC-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "CanaveralPads.zip",
+  "size": 53477147,
+  "sha256": "c550797ebc50d59001ee73730f9f30ca8c035ff407315198652e5acfccf21d58",
+  "urls": [
+   "https://github.com/KSP-RO/CanaveralPads/releases/download/v1.1.0.0/CanaveralPads-v1.1.0.0.zip"
+  ],
+  "upstream": [
+   [
+    "CanaveralPads",
+    "v1.1.0.0",
+    "CC-BY-NC-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "ConformalDecals.zip",
+  "size": 20075206,
+  "sha256": "f3262f7ca91a9a0093e40a65c805098e86c9034515e08db9456a5d958a5a1b40",
+  "urls": [
+   "https://git.offworld.city/drewcassidy/KSP-Conformal-Decals/releases/download/0.4.2/ConformalDecals-0.4.2.zip",
+   "https://spacedock.info/mod/2451/Conformal%20Decals/download/0.4.2"
+  ],
+  "upstream": [
+   [
+    "ConformalDecals",
+    "0.4.2",
+    "Apache-2.0"
+   ]
+  ]
+ },
+ {
+  "file": "HangerExtenderExtended.zip",
+  "size": 31048,
+  "sha256": "958598d768984615e8d196626c91ae83f342f8c496c92096da6c2e2d89f2bbe1",
+  "urls": [
+   "https://github.com/linuxgurugamer/FShangarExtender/releases/download/3.6.1/FShangarExtender-1.12.5-3.6.1.zip",
+   "https://spacedock.info/mod/1428/HangarExtender/download/3.6.1"
+  ],
+  "upstream": [
+   [
+    "HangerExtenderExtended",
+    "3.6.1",
+    "CC-BY-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "KerbalRenamer.zip",
+  "size": 70847,
+  "sha256": "759d3acb5fbbabc82c15e5e6f0ce96e41b54354f04eb1a831f7010c7ff527144",
+  "urls": [
+   "https://github.com/KSP-RO/KerbalRenamer/releases/download/v1.7.0.0/KerbalRenamer-v1.7.0.0.zip"
+  ],
+  "upstream": [
+   [
+    "KerbalRenamer",
+    "v1.7.0.0",
+    "BSD-2-clause"
+   ]
+  ]
+ },
+ {
+  "file": "KSCSwitcher.zip",
+  "size": 36050,
+  "sha256": "8f0d506f6683a08ae590411d0d344c92d81ff0190009680ed38769813683e5c0",
+  "urls": [
+   "https://github.com/KSP-RO/KSCSwitcher/releases/download/v2.2.0.0/KSCSwitcher-v2.2.0.0.zip"
+  ],
+  "upstream": [
+   [
+    "KSCSwitcher",
+    "v2.2.0.0",
+    "BSD-2-clause"
+   ]
+  ]
+ },
+ {
+  "file": "MechJeb2.zip",
+  "size": 2342176,
+  "sha256": "658c30132b00f4df972b1d39ecd3e046749ebb7544a619a15620becaf5aa1c86",
+  "urls": [
+   "https://github.com/MuMech/MechJeb2/releases/download/2.15.4.0/MechJeb2-2.15.4.0.zip"
+  ],
+  "upstream": [
+   [
+    "MechJeb2",
+    "2.15.4.0",
+    "GPL-3.0"
+   ]
+  ]
+ },
+ {
+  "file": "ProceduralFairings.zip",
+  "size": 15742679,
+  "sha256": "30d8378086d62153ef7e2daad9b5e5f47063e1055117bbb861cadee7d63457f4",
+  "urls": [
+   "https://github.com/KSP-RO/ProceduralFairings/releases/download/v6.8.1.0/ProceduralFairings-v6.8.1.0.zip"
+  ],
+  "upstream": [
+   [
+    "ProceduralFairings",
+    "1:v6.8.1.0",
+    "CC-BY"
+   ]
+  ]
+ },
+ {
+  "file": "ProceduralParts.zip",
+  "size": 3815589,
+  "sha256": "2a306673f3094f431f855ce8ad738061b7cfd85183492938b905ff32ee12b45e",
+  "urls": [
+   "https://github.com/KSP-RO/ProceduralParts/releases/download/v2.8.0.0/ProceduralParts-v2.8.0.0.zip"
+  ],
+  "upstream": [
+   [
+    "ProceduralParts",
+    "v2.8.0.0",
+    "CC-BY-SA"
+   ]
+  ]
+ },
+ {
+  "file": "RCSBuildAid.zip",
+  "size": 77844,
+  "sha256": "1be6efcd87bed6b91d125c1b2c570b3e412de39291227e8d4d2f5d77b707a73a",
+  "urls": [
+   "https://github.com/m4v/RCSBuildAid/releases/download/v1.0.6/RCSBuildAid_v1.0.6.zip"
+  ],
+  "upstream": [
+   [
+    "RCSBuildAid",
+    "v1.0.6",
+    "LGPL-3.0"
+   ]
+  ]
+ },
+ {
+  "file": "ReStockPlus.zip",
+  "size": 19120149,
+  "sha256": "e85236284c3986d884e6766e668b0a50815609b9124ed56e38b75443089647f4",
+  "urls": [
+   "https://github.com/PorktoberRevolution/ReStocked/releases/download/1.5.1/ReStockPlus_1_5_1.zip"
+  ],
+  "upstream": [
+   [
+    "ReStockPlus",
+    "1.5.1",
+    "restricted"
+   ]
+  ]
+ },
+ {
+  "file": "ROCapsules.zip",
+  "size": 263008263,
+  "sha256": "6f7a04222150ec124b463aea9c610f4008a5e1a28355b4ffe7979e543939a632",
+  "urls": [
+   "https://github.com/KSP-RO/ROCapsules/releases/download/v2.7.1.0/ROCapsules-v2.7.1.0.zip"
+  ],
+  "upstream": [
+   [
+    "ROCapsules",
+    "v2.7.1.0",
+    "CC-BY-SA"
+   ]
+  ]
+ },
+ {
+  "file": "ROEngines.zip",
+  "size": 277278211,
+  "sha256": "e10287dcad95ee03939050d90318dfb506cb9c3fb154ef9fdd73e5e4ff7c844b",
+  "urls": [
+   "https://github.com/KSP-RO/ROEngines/releases/download/v2.16.1.0/ROEngines-v2.16.1.0.zip"
+  ],
+  "upstream": [
+   [
+    "ROEngines",
+    "v2.16.1.0",
+    "CC-BY-NC-ND"
+   ]
+  ]
+ },
+ {
+  "file": "ROHeatshields.zip",
+  "size": 4525926,
+  "sha256": "5f985b486aeec144954fb73afa3a9c5c409448617dd3097e5ee8d424d19ca841",
+  "urls": [
+   "https://github.com/KSP-RO/ROHeatshields/releases/download/v1.3.0.0/ROHeatshields-v1.3.0.0.zip"
+  ],
+  "upstream": [
+   [
+    "ROHeatshields",
+    "v1.3.0.0",
+    "MIT"
+   ]
+  ]
+ },
+ {
+  "file": "ROSolar.zip",
+  "size": 40224404,
+  "sha256": "7b9345de74c29753b5f8476d0e950e4438abe4520d6a0d6acd817d090e83814d",
+  "urls": [
+   "https://github.com/KSP-RO/ROSolar/releases/download/v2.1.2.0/ROSolar-v2.1.2.0.zip"
+  ],
+  "upstream": [
+   [
+    "ROSolar",
+    "v2.1.2.0",
+    "CC-BY-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "ROTanks.zip",
+  "size": 203407253,
+  "sha256": "7d2e50239aad298c497a077add9cd92100a7a36d12bb3e9a50a35bdfd049bd9f",
+  "urls": [
+   "https://github.com/KSP-RO/ROTanks/releases/download/v2.10.0.0/ROTanks-v2.10.0.0.zip"
+  ],
+  "upstream": [
+   [
+    "ROTanks",
+    "v2.10.0.0",
+    "CC-BY-SA"
+   ]
+  ]
+ },
+ {
+  "file": "RSSDateTimeFormatter.zip",
+  "size": 8092,
+  "sha256": "99f3df49d04e258e3dfda04a13e977c4412f0a34b72565f53fb1cafd73054b3d",
+  "urls": [
+   "https://github.com/KSP-RO/RSSTimeFormatter/releases/download/v1.12.1.0/RSSDateTime-v1.12.1.0.zip"
+  ],
+  "upstream": [
+   [
+    "RSSDateTimeFormatter",
+    "v1.12.1.0",
+    "CC-BY-NC-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "RSSVE-HR.zip",
+  "size": 145699690,
+  "sha256": "b131eab5260242a9d56d44a92acdd0a33f03de1979960c387e592e09f9865dd2",
+  "urls": [
+   "https://github.com/KSP-RO/RSSVE/releases/download/v3.2.0/RSSVE_HR.zip"
+  ],
+  "upstream": [
+   [
+    "RSSVE-HR",
+    "v3.2.0",
+    "CC-BY-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "TestFlight.zip",
+  "size": 130820,
+  "sha256": "ed3e6a19374256f453289f400329d200be5142b5b72fcc51e238d370109cf907",
+  "urls": [
+   "https://github.com/KSP-RO/TestFlight/releases/download/v2.12.1.0/TestFlight-v2.12.1.0.zip"
+  ],
+  "upstream": [
+   [
+    "TestFlight",
+    "v2.12.1.0",
+    "CC-BY-NC-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "TextureReplacer.zip",
+  "size": 9524396,
+  "sha256": "3bc3f0e69dcc2586ad251ca74d42088dd849a9c38ccaba06b3a6e8f801f97097",
+  "urls": [
+   "https://github.com/ducakar/TextureReplacer/releases/download/v4.5.3/TextureReplacer-4.5.3.zip"
+  ],
+  "upstream": [
+   [
+    "TextureReplacer",
+    "v4.5.3",
+    "MIT"
+   ]
+  ]
+ },
+ {
+  "file": "Waterfall.zip",
+  "size": 6195771,
+  "sha256": "6105d6e5204af8690c505ff871102db5ed076a64461f382324dd92fa170b1b46",
+  "urls": [
+   "https://github.com/KSPModStewards/Waterfall/releases/download/0.11.0/Waterfall-0.11.0.zip"
+  ],
+  "upstream": [
+   [
+    "Waterfall",
+    "0.11.0",
+    "CC-BY-NC-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "FerramAerospaceResearchContinued.zip",
+  "size": 1571269,
+  "sha256": "52e38e7ef738956ee3fefbb00dc7640dcade8f1929e1c64f7671f1e260ae59c2",
+  "urls": [
+   "https://github.com/KSPModStewards/Ferram-Aerospace-Research/releases/download/v0.17.0.0_Maxwell/FAR_0_17_0_0_Maxwell.zip"
+  ],
+  "upstream": [
+   [
+    "FerramAerospaceResearchContinued",
+    "3:0.17.0.0",
+    "GPL-3.0"
+   ]
+  ]
+ },
+ {
+  "file": "RP-1.zip",
+  "size": 67674838,
+  "sha256": "6094e6f3fd7387c13a94f2753915685b04951fe93f0dbeff9014bb9a1374cde8",
+  "urls": [
+   "https://github.com/KSP-RO/RP-1/releases/download/v4.9.0.0/RP-1-v4.9.0.0.zip"
+  ],
+  "upstream": [
+   [
+    "RP-1",
+    "v4.9.0.0",
+    "CC-BY-NC-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "RP-1-ExpressInstall.zip",
+  "size": 1162,
+  "sha256": "583da05f9afeb8822d3d735eb62fc84a278922defeb1413ab9594a49d43a9bd9",
+  "urls": [
+   "https://github.com/KSP-RO/RP-1-ExpressInstall/releases/download/v2.0/RP-1-ExpressInstall.zip"
+  ],
+  "upstream": [
+   [
+    "RP-1-ExpressInstall",
+    "v2.0",
+    "CC-BY-NC-SA"
+   ]
+  ]
+ },
+ {
+  "file": "RP-1-ExpressInstall-Graphics-High.zip",
+  "size": 1248,
+  "sha256": "25abf8164fbc5c21727637626b9906bb943e24cc784725bf414da37082ef47a0",
+  "urls": [
+   "https://github.com/KSP-RO/RP-1-ExpressInstall-Graphics/releases/download/v1.0.0.0/High.zip"
+  ],
+  "upstream": [
+   [
+    "RP-1-ExpressInstall-Graphics-High",
+    "v1.0.0.0",
+    "CC-BY-NC-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "EditorExtensionsRedux.zip",
+  "size": 71470,
+  "sha256": "5f0cd71ccb7d4f772034ab4aa2154937f8d201bb7a6c739200d968bf38bf5361",
+  "urls": [
+   "https://github.com/linuxgurugamer/EditorExtensionsRedux/releases/download/3.4.7/EditorExtensionsRedux-1.12.0-3.4.7.zip",
+   "https://spacedock.info/mod/48/Editor%20Extensions%20Redux/download/3.4.7"
+  ],
+  "upstream": [
+   [
+    "EditorExtensionsRedux",
+    "3.4.7",
+    "MIT"
+   ]
+  ]
+ },
+ {
+  "file": "KerbalAlarmClock.zip",
+  "size": 1484655,
+  "sha256": "cdc06631ce478de4656d309ed04df08a2ebeb19e1d3b7fe79b221e38c1e04410",
+  "urls": [
+   "https://github.com/linuxgurugamer/KerbalAlarmClock/releases/download/3.14.2.7/KerbalAlarmClock-1.12.5-3.14.2.7.zip",
+   "https://spacedock.info/mod/4287/Kerbal%20Alarm%20Clock%20Updated/download/3.14.2.7"
+  ],
+  "upstream": [
+   [
+    "KerbalAlarmClock",
+    "1:3.14.2.7",
+    "MIT"
+   ]
+  ]
+ },
+ {
+  "file": "KerbalFoundriesContinued.zip",
+  "size": 56904537,
+  "sha256": "9eee70f6e0175af4a3ba62430a2bc87ec30b079216192208b92589818e59debc",
+  "urls": [
+   "https://github.com/shadowmage45/KerbalFoundries2/releases/download/2.4.8.18/KerbalFoundries-2.4.8.18.zip"
+  ],
+  "upstream": [
+   [
+    "KerbalFoundriesContinued",
+    "2.4.8.18",
+    "CC-BY-NC-SA-4.0"
+   ]
+  ]
+ },
+ {
+  "file": "kOS.zip",
+  "size": 3172847,
+  "sha256": "d61eb36652ff94e793e280d5afb49b22abe70451638ed0ac6d2850483d8a3574",
+  "urls": [
+   "https://github.com/KSP-KOS/KOS/releases/download/1.6.0.1/KOS-1.6.0.1.zip"
+  ],
+  "upstream": [
+   [
+    "kOS",
+    "1:1.6.0.1",
+    "GPL-3.0"
+   ]
+  ]
+ },
+ {
+  "file": "kRPC.zip",
+  "size": 1461065,
+  "sha256": "eb0ad5ce0d2007d0060f4812c633596d7d6e28205dcdd0892253f43b37ef55f1",
+  "urls": [
+   "https://github.com/krpc/krpc/releases/download/v0.8.0/krpc-0.8.0.zip"
+  ],
+  "upstream": [
+   [
+    "kRPC",
+    "v0.8.0",
+    "GPL-3.0"
+   ]
+  ]
+ },
+ {
+  "file": "LunarTransferPlanner.zip",
+  "size": 21185,
+  "sha256": "e3198c199cb76d74bcbf27157c80a04dd36c0840cc763ab6df765ba51ede5fa9",
+  "urls": [
+   "https://github.com/KSP-RO/LunarTransferPlanner/releases/download/v1.0.0/LunarTransferPlanner.zip"
+  ],
+  "upstream": [
+   [
+    "LunarTransferPlanner",
+    "v1.0.0",
+    "MIT"
+   ]
+  ]
+ },
+ {
+  "file": "TransferWindowPlannerFork.zip",
+  "size": 99949,
+  "sha256": "1cd844f59bef9809d2fc786a73f8a6104f28365e71d0361fe409f7c32029088d",
+  "urls": [
+   "https://github.com/Nazfib/TransferWindowPlanner/releases/download/v1.9.1.1/TransferWindowPlanner_v1.9.1.1.zip"
+  ],
+  "upstream": [
+   [
+    "TransferWindowPlannerFork",
+    "v1.9.1.1",
+    "MIT"
+   ]
+  ]
+ },
+ {
+  "file": "KerbalGPSRevived.zip",
+  "size": 424377,
+  "sha256": "c4cfdda5e191387defbbc0cd2b4196057972fd7bf53725bcdd400bf3eab511ed",
+  "urls": [
+   "https://github.com/linuxgurugamer/KerbalGPS/releases/download/1.2.2/KerbalGPS-1.12.5-1.2.2.zip",
+   "https://spacedock.info/mod/1949/KerbalGPS%20Revived/download/1.2.2"
+  ],
+  "upstream": [
+   [
+    "KerbalGPSRevived",
+    "1.2.2",
+    "CC-BY-NC-SA-3.0"
+   ]
+  ]
+ },
+ {
+  "file": "NeptuneCamera.zip",
+  "size": 38102,
+  "sha256": "1c43c64b1a7b896606649afd9bccc3511bc729bd963418a3aae9f2ba5aa441f3",
+  "urls": [
+   "https://github.com/Tantares/NeptuneCamera/releases/download/v4.3/neptune_camera.zip"
+  ],
+  "upstream": [
+   [
+    "NeptuneCamera",
+    "v4.3",
+    "restricted"
+   ]
+  ]
+ },
+ {
+  "file": "SCANsat.zip",
+  "size": 20958330,
+  "sha256": "103b4f4d2a9dc3a4840cf685d366a69440509caa78ab54a00194edde6efad1ca",
+  "urls": [
+   "https://github.com/KSPModStewards/SCANsat/releases/download/v22.3/SCANsat-22.3.zip",
+   "https://spacedock.info/mod/129/SCANsat/download/v22.3"
+  ],
+  "upstream": [
+   [
+    "SCANsat",
+    "v22.3",
+    "restricted"
+   ]
+  ]
+ },
+ {
+  "file": "HullcamVDSContinued.zip",
+  "size": 6842498,
+  "sha256": "0b2ff0a51113c04db6a97e13581ad270dd4881ed230cc135341340631a3cdfa0",
+  "urls": [
+   "https://github.com/linuxgurugamer/HullcamVDSContinued/releases/download/0.2.2.6/HullcamVDSContinued-1.12.5-0.2.2.6.zip",
+   "https://spacedock.info/mod/885/HullcamVDS%20Continued/download/0.2.2.6"
+  ],
+  "upstream": [
+   [
+    "HullcamVDSContinued",
+    "0.2.2.6",
+    "GPL-3.0"
+   ]
+  ]
+ },
+ {
+  "file": "KerbalEngineerRedux.zip",
+  "size": 931206,
+  "sha256": "821e5b8a4af1c4af87b1e6aadd02ee9662be78ab3343844f9711c324aa3c2a3a",
+  "urls": [
+   "https://github.com/jrbudda/KerbalEngineer/releases/download/1.1.9.5/KerbalEngineer-1.1.9.5.zip"
+  ],
+  "upstream": [
+   [
+    "KerbalEngineerRedux",
+    "1.1.9.5",
+    "GPL-3.0"
+   ]
+  ]
+ },
+ {
+  "file": "KCLV_24448.zip",
+  "size": 148514614,
+  "sha256": "99a18245f73f8ed14dc0ea90951808a0c7383cda06d1a0d4e168deccd405de86",
+  "urls": [
+   "https://spacedock.info/mod/3143/KCLV%20(KIU%20Chinese%20Launch%20Vehicle%20Pack)/download/1.1.12%20-%20Hotfix"
+  ],
+  "upstream": [
+   [
+    "KCLV_24448",
+    "",
+    "see upstream"
+   ]
+  ]
+ },
+ {
+  "file": "KCDE_24450.zip",
+  "size": 41425227,
+  "sha256": "d303a64a37ae2bf8ed91abbdcb9fe63b3c398d100700a7e5703e79d4ca18ac0f",
+  "urls": [
+   "https://spacedock.info/mod/3142/KCDE%20(KIU%20Chinese%20Deepspace%20Exploration%20Pack)/download/1.0.7%20-%20Hotfix"
+  ],
+  "upstream": [
+   [
+    "KCDE_24450",
+    "",
+    "see upstream"
+   ]
+  ]
+ },
+ {
+  "file": "KCHS_24483.zip",
+  "size": 132557593,
+  "sha256": "4966755ddf1bfe8e4298ce299491abfa15cc853f06a2e60e5b8e91464df7f0ab",
+  "urls": [
+   "https://spacedock.info/mod/3144/KCHS%20(KIU%20Chinese%20Human%20Spaceflight%20Pack)/download/1.0.11%20-%20Hotfix%20v2"
+  ],
+  "upstream": [
+   [
+    "KCHS_24483",
+    "",
+    "see upstream"
+   ]
+  ]
+ },
+ {
+  "file": "DeployableAeroSurfaces-master.zip",
+  "size": 7733,
+  "sha256": "f095e21197406bd89779c2687833a82e6f427938e0f962f47748c281401d8fbd",
+  "urls": [
+   "https://codeload.github.com/DerpyFirework/DeployableAeroSurfaces/zip/e07305f165643e28fbd2c91f5978ef32ea1185b9"
+  ],
+  "upstream": [
+   [
+    "DeployableAeroSurfaces-master",
+    "",
+    "see upstream"
+   ]
+  ]
+ },
+ {
+  "file": "TUFX-1.1.1.zip",
+  "size": 32717347,
+  "sha256": "fc283ce42d9a300c2972ce0ec7f2eb77781851a52a11f4a74c0056400dbdb952",
+  "urls": [
+   "https://github.com/KSPModStewards/TUFX/releases/download/1.1.1/TUFX-1.1.1.zip"
+  ],
+  "upstream": [
+   [
+    "TUFX-1.1.1",
+    "",
+    "see upstream"
+   ]
+  ]
+ },
+ {
+  "file": "Firefly-1.0.6.zip",
+  "size": 1412574,
+  "sha256": "27dfac2da215f9f2a83571720e71eed6857c5af445d57a99fe9fd52a8943360b",
+  "urls": [
+   "https://github.com/M1rageDev/Firefly/releases/download/1.0.6/Firefly-1.0.6.zip"
+  ],
+  "upstream": [
+   [
+    "Firefly-1.0.6",
+    "",
+    "see upstream"
+   ]
+  ]
+ },
+ {
+  "file": "FireflyAPI-1.0.0.0.zip",
+  "size": 17573,
+  "sha256": "e58136ad0d22c7c4427b35061151ec367ea429592e798b4b8dff56a52b5fe2b0",
+  "urls": [
+   "https://github.com/M1rageDev/FireflyAPI/releases/download/1.0.0.0/FireflyAPI-1.0.0.0.zip"
+  ],
+  "upstream": [
+   [
+    "FireflyAPI-1.0.0.0",
+    "",
+    "see upstream"
+   ]
+  ]
+ },
+ {
+  "file": "RSS-Origin.GalaxyTex16k.zip",
+  "size": 38696451,
+  "sha256": "0f69132f72ae09bb19850a5ced9a84756e911d9c6c5ba6fab39791ea41bdeab1",
+  "urls": [
+   "https://github.com/CharonSSS/RSS-Origin/releases/download/v1.2.0.4/RSS-Origin.GalaxyTex16k.zip"
+  ],
+  "upstream": [
+   [
+    "RSS-Origin.GalaxyTex16k",
+    "",
+    "see upstream"
+   ]
+  ]
+ },
+ {
+  "file": "Principia.zip",
+  "size": 181710386,
+  "sha256": "aeec582f3815fa7a7c5bab300786e4776934cc7a67c7e193ad3672d108adb760",
+  "urls": [
+   "https://drive.usercontent.google.com/download?id=19CFmlm7JDnSPbfzDawToeDuVHkA0h0qs&export=download&confirm=t"
+  ],
+  "upstream": [
+   [
+    "Principia",
+    "Lindelöf 2026120901",
+    "MIT"
+   ]
+  ]
+ },
+ {
+  "file": "MSIS21.zip",
+  "size": 187863,
+  "sha256": "4b2ef2e9989681d3d5c1eade0c7f91f2050e839b4492d56ba9de21231d635fd8",
+  "urls": [
+   "https://map.nrl.navy.mil/map/pub/nrl/NRLMSIS/NRLMSIS2.1/nrlmsis2.1.zip"
+  ],
+  "upstream": [
+   [
+    "MSIS21",
+    "",
+    "Local build"
+   ]
+  ]
+ },
+ {
+  "file": "MSIS00.zip",
+  "size": 32819,
+  "sha256": "152e5b9ea2966720f945fa4aa8308dd31433d2753236ae75505eee57ae4bb10f",
+  "urls": [
+   "https://codeload.github.com/magnific0/nrlmsise-00/zip/a5f81be6c8802e9014f94457b41d3484673e0bfb"
+  ],
+  "upstream": [
+   [
+    "MSIS00",
+    "",
+    "Local build"
+   ]
+  ]
+ },
+ {
+  "file": "HWM14.zip",
+  "size": 225351,
+  "sha256": "165839cf8162dba98b0107f428cdc591d833137e957fc192135e8ef136415e0d",
+  "urls": [
+   "https://codeload.github.com/jacobwilliams/HWM14/zip/54b6243b622cba115299e1fbcaa1e1d3dec795b1"
+  ],
+  "upstream": [
+   [
+    "HWM14",
+    "",
+    "Local build"
+   ]
+  ]
+ },
+ {
+  "file": "IRI2020.zip",
+  "size": 1790241,
+  "sha256": "c20ad4b4ca4cd52f96f7c85ede4941042752223fbe9c1ba7dc586ffbcbf96664",
+  "urls": [
+   "https://irimodel.org/IRI-2020/00_iri.zip"
+  ],
+  "upstream": [
+   [
+    "IRI2020",
+    "",
+    "Local build"
+   ]
+  ]
+ },
+ {
+  "file": "IGRF14.txt",
+  "size": 42411,
+  "sha256": "8f8d88403028fc4ee92c4f38d97b46e0a87e2cfc496045b43c9e26c1d6b0903c",
+  "urls": [
+   "https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt"
+  ],
+  "upstream": [
+   [
+    "IGRF14",
+    "",
+    "Local build"
+   ]
+  ]
+ },
+ {
+  "file": "NASA42.zip",
+  "size": 335188575,
+  "sha256": "af630fe436838da5bb47c125629a819145d4141655c7ed234542ee69bacce0f9",
+  "urls": [
+   "https://codeload.github.com/ericstoneking/42/zip/df4fbdf5bf75557a06b9dd3aeb8693b98392e334"
+  ],
+  "upstream": [
+   [
+    "NASA42",
+    "",
+    "Local build"
+   ]
+  ]
+ },
+ {
+  "file": "WinLibs.zip",
+  "size": 272877601,
+  "sha256": "c406a22f8cac82559a3a1d96b62ff603f666499fb5ff4784e87b4eb6fa37dede",
+  "urls": [
+   "https://github.com/brechtsanders/winlibs_mingw/releases/download/16.1.0posix-14.0.0-ucrt-r4/winlibs-x86_64-posix-seh-gcc-16.1.0-mingw-w64ucrt-14.0.0-r4.zip"
+  ],
+  "upstream": [
+   [
+    "WinLibs",
+    "",
+    "Local build"
+   ]
+  ]
+ }
+]

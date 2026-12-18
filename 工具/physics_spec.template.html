@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>物理量速查 · 通用 2U</title>
+<style>
+:root{font:15px/1.6 "Microsoft YaHei UI",sans-serif;color:#183346;background:#f3f6f7;--o:#00665e}
+*{box-sizing:border-box}body{margin:0}header{background:#102b3e;color:#edf6f8;padding:23px 5vw 20px}header a{color:#8fe9d8;text-decoration:none;margin-right:1.5em}h1{font-size:27px;line-height:1.35;margin:18px 0 7px}h1 small{color:#9cc2d0;font-size:15px;font-weight:400;margin-left:.7em}p{margin:6px 0;font-size:14px}main{max-width:1660px;margin:auto;padding:0 5vw 26px}nav{position:sticky;top:0;background:#f3f6f7;z-index:1;padding:16px 0 8px}#tabs,.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.filters{margin-top:10px}
+input,button,select{font:inherit;border:1px solid #c9d7db;color:#173140;border-radius:7px;padding:6px 12px;background:#fff;min-width:0;max-width:100%}button{cursor:pointer}button[aria-pressed=true]{background:var(--o);border-color:var(--o);color:white}input{flex:auto;min-width:225px}button:hover{border-color:#106b67}
+#count{color:#365c70;font-size:13px}#notice{font-size:13px;color:#465c64;margin-top:10px}
+article{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(170px,1.35fr) minmax(100px,.7fr) minmax(200px,2fr);gap:14px;align-items:start;overflow-wrap:anywhere;padding:13px 16px;background:#fff;border-bottom:1px solid #e3ebec}
+article:nth-child(even){background:#fafcfc}article strong{font-weight:600}code{font:14px/1.65 Consolas,monospace;color:var(--o)}article small{display:block;color:#597181;font-size:12px}article div:last-child{font-size:13px;color:#405764}.columns{color:#416276;background:#e6eeef;font-size:12px;border-radius:9px 9px 0 0}#rows{box-shadow:0 8px 16px #113b4610}#none{padding:36px 0;text-align:center}summary{color:#06645c;cursor:pointer}details{padding-top:13px}
+@media(max-width:850px){main{padding:0 3vw}article{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px;border-radius:8px;padding:11px}.columns{display:none}article div:last-child{grid-column:1/-1}nav{position:static}button,input,select{font-size:14px;padding:6px 8px}h1 small{display:block;margin:3px 0}header{padding:17px 4vw}}
+</style></head>
+<body><header><a href="../开始使用.html">← 使用指南</a><a href="取舍与标定.html">建模取舍</a><a href="物理模型与边界.html">坐标与模型</a><a href="标准接口.html">观测接口</a>
+<h1>物理量速查<small>VLEO-01　/　2U　 ·　版本 13</small></h1>
+<p>按中文、字段名或单位搜索。配置值为发布时的快照。单次飞行以该航次保存的参数为准。</p></header>
+<main><nav><div id="tabs" aria-label="来源"></div>
+<div class="filters"><input id="q" type="search" placeholder="例如　气动力矩、饱和、µrad、exposure" aria-label="搜索"><select id="group" aria-label="分组"></select><select id="role" aria-label="用途"></select><button id="reset">重置</button><span id="count" aria-live="polite"></span></div>
+<p id="notice"></p></nav>
+<article class="columns"><span>物理量 / 分组</span><span>字段名 / 来源</span><span>单位 / 用途</span><span>参数值、读取位置或说明</span></article>
+<div id="rows"></div><div id="none" hidden>没有匹配项，可清空分组或缩短搜索词。</div>
+<details><summary>怎么判断某一项能否给控制器使用</summary>
+<p>原始遥测包括仿真真值、内部状态、诊断和读数，地面站还会换算单位或求模长。控制器只用已到达的观测、已下发指令和获准的星务量。导出产品和本机实时包的组织方式不同。</p>
+<p>三分量按 X、Y、Z 排列。六面数组为 +X、+Y、+Z、−X、−Y、−Z。单位 1 代表无量纲。状态位和样本索引不应作为物理观测。</p></details></main>
+<script>
+const data=@@DATA@@;
+const $=s=>document.getElementById(s),labels=['全部',...new Set(data.map(r=>r[0]))];
+let active='配置';
+const norm=v=>v.toLowerCase().normalize('NFKC').replaceAll('µ','μ');
+function element(tag,parent,text){const item=document.createElement(tag);item.textContent=text;parent.appendChild(item);return item}
+function options(id,col,title){
+const s=$(id);s.replaceChildren(new Option(title,''));
+for(const v of new Set(data.filter(a=>active==='全部'||a[0]===active).map(a=>a[col])))s.add(new Option(v,v))}
+function select(k){
+active=k;options('group',1,'全部分组');options('role',5,'全部用途');
+for(const node of $('tabs').children)node.setAttribute('aria-pressed',node.dataset.type===k?'true':'false');
+$('notice').textContent=({'启动项':'启动窗口设置初始条件。轨道高相对于 RSS 半径 6371 km，实际大气使用椭球高。','配置':'在入轨前物理台调整。这里展示基准和调用位置，实际生效值取决于本次模式及抽样。','游戏物理台':'除 279 项配置外，这里汇总启动参数、偏差与抽样设置。Alt+P 查看本次实际值。','原始遥测':'含力矩真值、内部状态和限位记录。仅用于环境核验和诊断。','地面站':'显示值换算到便于阅读的工程单位。派生量来自同一组原始量。','导出观测':'按文件列出。重复字段按各产品分别计数。先按 arrival_s 筛选，再查 valid、mask 或 status。'})[k]||'不同来源可能复用字段名。核对单位、时间和可见权限后再使用。';draw()}
+function draw(){
+const words=norm($('q').value).split(/\s+/).filter(Boolean),g=$('group').value,v=$('role').value;
+const found=data.filter(r=>(active==='全部'||r[0]===active)&&(!g||g===r[1])&&(!v||v===r[5])&&words.every(w=>norm(r.join(' ')).includes(w)));
+$('count').textContent='显示 '+found.length+' 项';$('none').hidden=!!found.length;
+const frag=document.createDocumentFragment();
+for(const [source,group,name,label,unit,effect,value,note]of found){
+const row=element('article',frag,''),a=element('div',row,''),b=element('div',row,''),c=element('div',row,unit),d=element('div',row,'');
+element('strong',a,label);element('small',a,group);element('code',b,name);element('small',b,source);element('small',c,effect);
+if(value)element('code',d,value);if(note)element('div',d,note)}
+$('rows').replaceChildren(frag)}
+for(const k of labels){const b=element('button',$('tabs'),k+'  '+(k==='全部'?data.length:data.filter(a=>a[0]===k).length));b.dataset.type=k;b.onclick=()=>select(k)}
+$('q').oninput=$('group').onchange=$('role').onchange=draw;$('reset').onclick=()=>{$('q').value='';select('全部')};select(active);
+</script></body></html>

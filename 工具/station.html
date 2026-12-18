@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2U 轨道实验室 · 遥测地面站</title>
+<link rel="icon" href="data:,">
+<script src="/dist/openmct.js"></script>
+<style>
+:root{color-scheme:dark}
+body{margin:0;overflow:hidden;background:#101820}
+#vleo{--ink:#e7f0f4;--muted:#9eb8c6;--cyan:#82e8da;color:var(--ink);font:14px/1.45 "Microsoft YaHei UI","Segoe UI",sans-serif;display:grid;position:absolute;inset:0;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+#vleobar{background:linear-gradient(110deg,#102431,#142535 54%,#0e1f2a);border-bottom:1px solid #446170;padding:15px clamp(14px,2.4vw,48px) 14px}
+#vleobar *{box-sizing:border-box}
+#vleobar .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#vleobar .row + .row{margin-top:13px}
+#vleobar .brand{display:flex;gap:13px;align-items:center;margin-right:14px}
+#vleobar b{font-size:17px;font-weight:600;letter-spacing:1px;color:var(--ink)}
+#vleobar small,#vleobar .foot{display:block;color:var(--muted);font:11px/1.5 'Consolas','Microsoft YaHei UI',sans-serif;letter-spacing:.6px}
+#vleobar select,#vleobar button{background:#152e3e;border:1px solid #455f70;border-radius:5px;color:var(--ink);padding:7px 11px;font:13px 'Microsoft YaHei UI',sans-serif;text-shadow:none;min-height:34px;cursor:pointer;max-width:100%;width:auto;box-shadow:none;opacity:1}
+#vleobar select:hover,#vleobar button:hover{background:#284357;border-color:#78bbd7}
+#vleobar select{flex:1 1 350px;min-width:min(260px,100%);max-width:570px}
+#vleobar button.active{background:#94e2dc;border-color:#94e2dc;color:#09262f}
+#vleobar .status{margin-left:auto;text-align:right;color:var(--cyan);font:14px/1.5 'Consolas','Microsoft YaHei UI',sans-serif}
+#vleobar #brief{color:var(--ink);margin-left:auto;letter-spacing:0;font:13px/1.5 'Consolas','Microsoft YaHei UI',sans-serif}
+#vleobar #brief em{color:var(--cyan);font-style:normal;margin-right:12px}
+#viewer{position:relative;min-height:0;overflow:hidden;font:13px/1 "Segoe UI","Microsoft YaHei UI",sans-serif}
+#viewer .gl-plot .gl-plot-y-label{font-size:11px;line-height:1;max-width:13px}
+#viewer .gl-plot .gl-plot-tick{overflow:visible;line-height:1}
+#viewer .l-layout{position:absolute;inset:0;max-height:100%}
+#failure{color:#e3bd95;text-align:center;font-family:'Microsoft YaHei UI';padding:24px}
+@media (max-width:950px){#vleobar{padding:8px 12px}#vleobar .brand svg,#vleobar #brief,.optional{display:none}#vleobar .row + .row{margin-top:7px}}
+</style>
+</head>
+<body>
+<div id="vleo">
+ <div id="vleobar">
+  <div class="row">
+   <div class="brand"><svg viewBox="0 0 48 48" width="42" height="42" fill="none" aria-hidden="true">
+    <circle cx="24" cy="24" r="13" stroke="#7bd5ed" stroke-width="1.5"/><ellipse cx="24" cy="24" rx="24" ry="8" transform="rotate(-39 24 24)" stroke="#94e2dc" stroke-width="1.5"/><path d="M13 20q10 5 22 0M14 31q10-4 20 0" stroke="#537888"/><circle cx="40" cy="10" r="3" fill="#94e2dc"/>
+   </svg><div><b>2U 遥测地面站</b><small>VLEO / OPEN MCT · 4.3.1</small></div></div>
+   <select id="runs" aria-label="选择航次"></select>
+   <button type="button" id="latest" title="重新载入最近的 2U 航次">最新航次</button>
+   <button type="button" id="fit" title="恢复本航次起止时间">全时段</button>
+   <div class="status"><span id="state">正在读取本机航次…</span><small id="stamp">KSP · RSS · PRINCIPIA</small></div>
+  </div>
+  <div class="row" id="channels"><span class="foot optional">快速查看</span><span id="brief"></span></div>
+ </div>
+ <div id="viewer"><div id="mct"></div><div id="failure" hidden></div></div>
+</div>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const requestJSON=async path=>{const r=await fetch(path,{cache:'no-store'}); if(!r.ok)throw Error('本机服务返回 '+r.status); return r.json()};
+const query=new URLSearchParams(location.search);
+const list=el('runs'),tag=el('state');
+const initialKey='nadir_deg';
+const favorites={h_rss_m:'高度',nadir_deg:'对地偏角',drag_N:'阻力',aero_y_Nm:'气动力矩',hy_Nms:'轮动量',wheel_peak_ratio:'占用',mag_y_Nm:'磁卸载',tam_self:'磁干扰',energy:'电量',cell_V:'电压',cell_A:'电流',wind_n_mps:'风场',T_pz_K:'面温',control_err_rad:'姿态误差',star_valid:'星敏',ne_m3:'电离层'};
+let id,bounds,ds,N,last,mct,channels,idx,handles=new Map();
+const ident=key=>({namespace:'vleo',key});
+const active=()=>decodeURIComponent(location.hash.split('?')[0].split('/').pop()).replace(/^vleo:/,'');
+function select(key) {
+ const hash='#/browse/vleo:craft/vleo:'+key;
+ if(!location.hash)history.replaceState(null,'',location.pathname+location.search+hash);
+ else location.hash=hash;
+ highlight()
+}
+function highlight(){
+ for(const b of el('channels').querySelectorAll('button'))b.classList.toggle('active',b.dataset.key===active());
+}
+function openId(key){
+ location.assign('/?run='+encodeURIComponent(key)+'#/browse/vleo:craft/vleo:'+(idx&&idx[active()]?active():initialKey));
+ if(key===id)location.reload()
+}
+function fail(e){const f=el('failure'); f.hidden=false;f.textContent=e.message;tag.textContent='等待数据';console.error(e)}
+function status(x) {
+ el('failure').hidden=true;el('failure').textContent='';
+ N=x.rows;last=x.last;
+ const msg=({lap:'已飞一圈','RSS boundary':'到达大气边界','manual stop':'手动停止','step changed':'步长改变'})[x.reason];
+ tag.textContent=(msg||(x.complete?'已录制':'已收到'))+' '+N.toLocaleString()+' 行 · 曲线 5 Hz';
+ el('stamp').textContent=new Date(last).toISOString().replace('T',' ').slice(0,19)+' UTC';
+ const row=ds[ds.length-1];el('brief').replaceChildren();
+ for(const [k,name,dec,unit]of [['h_rss_m','星高',2,' km'],['nadir_deg','偏角',4,'°'],['wheel_peak_ratio','占用',2,'%']]){
+  const em=document.createElement('em');em.textContent=Number.isFinite(row[idx[k]])?row[idx[k]].toFixed(dec)+unit:'—';
+  el('brief').append(name+' ',em)
+ }
+}
+function updateRuns(rows,key){
+ list.replaceChildren();
+ for(const r of rows){
+  const o=document.createElement('option');o.value=r.id;o.title=r.label+' · '+r.id;
+  const s=r.label.split(' / '), t=s.pop();
+  o.textContent=t+'  ·  '+s.join('  /  ').replace('KSP-','').replace(' 2U','').replace('初始轮占用 ','轮 ');list.add(o)
+ }
+ if(key)list.value=key;
+ list.title=list.selectedOptions[0]?.title||''
+}
+function datum(k,row){return {utc:row[0],value:row[idx[k]]}}
+function source(){
+ return {
+  supportsRequest:obj=>obj.type==='vleo.channel',
+  request(obj,opt={}){
+    const k=obj.identifier.key;
+    return Promise.resolve(ds.filter(row=>Number.isFinite(row[idx[k]])&&(opt.start==null||row[0]>=opt.start)&&(opt.end==null||row[0]<=opt.end)).map(row=>datum(k,row)))
+  },
+  supportsSubscribe:obj=>obj.type==='vleo.channel',
+  subscribe(obj,cb){
+    const k=obj.identifier.key;
+    if(!handles.has(k))handles.set(k,new Set());
+    handles.get(k).add(cb);
+    return ()=>handles.get(k).delete(cb)
+  }
+ }
+}
+async function poll(){
+ try {
+  const x=await requestJSON('/api/data?id='+encodeURIComponent(id)+'&after='+last);
+  for(const row of x.data){
+   ds.push(row);
+   for(const [k,callbacks]of handles)if(Number.isFinite(row[idx[k]]))for(const cb of callbacks)cb(datum(k,row));
+  }
+  status(x);
+  if(x.complete){if(mct.time.getBounds().end===bounds.end)mct.time.setBounds({...bounds});return}
+ }catch(e){tag.textContent='连接中断，正在重试'}
+ setTimeout(poll,1100)
+}
+async function boot(){
+ let rows,x;
+ try{rows=await requestJSON('/api/runs')}catch(e){
+   tag.textContent='正在重连本机地面站';setTimeout(begin,1500);return
+ }
+ if(!rows.length){
+   tag.textContent='等待第一条 2U 记录';
+   el('stamp').textContent='进入演示轨道，约 40 秒后开始记录';
+   setTimeout(begin,900);return
+ }
+ id=rows.some(r=>r.id===query.get('run'))?query.get('run'):rows[0].id;
+ updateRuns(rows,id);
+ list.onchange=()=>openId(list.value);
+ el('latest').onclick=async()=>{
+   try{const all=await requestJSON('/api/runs');if(all.length)openId(all[0].id);else tag.textContent='等待首个样本'}
+   catch(e){tag.textContent='本机连接中断，请稍后重试'}
+ };
+ try{x=await requestJSON('/api/data?id='+encodeURIComponent(id));if(!x.data?.length)throw Error('empty')}
+ catch(e){tag.textContent='等待首个完整样本';el('stamp').textContent='正在重试，可切换至已有航次';setTimeout(begin,900);return}
+ ds=x.data;channels=x.fields;
+ idx=Object.fromEntries(channels.map((v,i)=>[v[0],i+1]));
+ status(x);
+ // Selection is also available during an initial retry.
+ for(const [key,label] of Object.entries(favorites)){
+  if(!idx[key])continue;
+  const b=document.createElement('button');
+  b.type='button';b.dataset.key=key;b.textContent=label;
+  b.onclick=()=>select(key);el('channels').insertBefore(b,el('brief'))
+ }
+ const m=mct=window.openmct;
+ const margin=Math.max(1000,Math.round((x.planned-x.first)*.045));
+ bounds={start:x.first-margin,end:Math.max(x.last,x.planned)+margin};
+ m.setAssetPath('/dist/');
+ m.install(m.plugins.LocalStorage());m.install(m.plugins.Espresso());
+ m.install(m.plugins.MyItems());m.install(m.plugins.UTCTimeSystem());
+ m.install(m.plugins.Conductor({menuOptions:[{name:'Fixed',timeSystem:'utc',bounds:{...bounds}}]}));
+ m.time.setTimeSystem('utc',{...bounds});
+ m.types.addType('vleo.channel',{name:'2U 遥测',description:'坎巴拉低轨试验记录',cssClass:'icon-telemetry'});
+ m.objects.addRoot(ident('craft'),1);
+ m.objects.addProvider('vleo',{
+  get(identifier){
+    if(identifier.key==='craft')return Promise.resolve({identifier,name:'VLEO-01 · 2U',type:'folder',location:'ROOT',composition:channels.map(c=>ident(c[0]))});
+    const channel=channels.find(c=>c[0]===identifier.key);
+    if(!channel)return Promise.reject(Error('通道无效'));
+    const [key,label,unit]=channel;
+    return Promise.resolve({identifier,name:label+'  ('+unit+')',location:'vleo:craft',type:'vleo.channel',description:label+' · '+key,
+     telemetry:{values:[
+      {key:'utc',name:'UTC',format:'utc',hints:{domain:1}},
+      {key:'value',name:label,format:'float',units:unit,hints:{range:1}}
+     ]}})
+  }
+ });
+ m.telemetry.addProvider(source());
+ window.addEventListener('hashchange',highlight);
+ if(!location.hash||!idx[active()])select(initialKey);else highlight();
+ el('fit').onclick=()=>m.time.setBounds({...bounds});
+ m.start(el('mct'));
+ if(!x.complete)setTimeout(poll,1000);
+ setInterval(async()=>{
+   try{const options=await requestJSON('/api/runs');if(document.activeElement!==list&&options.length!==list.options.length)updateRuns(options,id)}catch(e){}
+ },7000)
+}
+function begin(){boot().catch(fail)}
+begin();
+</script>
+</body>
+</html>

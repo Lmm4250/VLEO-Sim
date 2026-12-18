@@ -1,0 +1,204 @@
+{
+  "version": 13,
+  "phase": "release acceptance",
+  "simulator": "KSP-RO",
+  "notes": "全部条件在整体验收前固定。只验收环境，不选择科研方案或生成结论。",
+  "satellite": {
+    "polar": {
+      "goal": "默认物理与四传感器在线通路，导出首 100 秒的标准窗口，核对已到达观测、指令时延、图像、姿轨和资源。2.5–3.5 s 两向微力矩，4.0 和 4.1 s 两个反向 X 轮端电压指令，±0.0008 V。第 30 s 为标准起点。",
+      "plan": {
+        "profile": "KSP-RO",
+        "km": 225.0,
+        "apo": 225.0,
+        "inc": 90.0,
+        "region": "strait",
+        "lat": 36.05,
+        "lon": -5.45,
+        "epoch": 2314872000,
+        "down": false,
+        "seconds": 120,
+        "aero": 2,
+        "atmosphere": "MSIS21",
+        "torque": 1.0,
+        "capacity": 3.0,
+        "fill": 0.0,
+        "rod": 0.2,
+        "control": "本机闭环  ·  四传感器",
+        "seed": 20240509,
+        "detail": 0,
+        "nadir": true,
+        "gps": true
+      },
+      "lan": 42.19272397480631,
+      "phase": 32.30228213543335,
+      "uncertainty": "nominal",
+      "extra": [
+        "-DeskTest"
+      ]
+    },
+    "low": {
+      "goal": "150 × 300 km 倾斜轨道，初始轮占用 75%，按种子 20240509 以半强度抽样大气、气体表面与质量属性，核验磁卸载及载荷。",
+      "plan": {
+        "profile": "KSP-RO",
+        "km": 150.0,
+        "apo": 300.0,
+        "inc": 51.6,
+        "region": "lake",
+        "lat": 36.05,
+        "lon": -5.45,
+        "epoch": 2314872000,
+        "down": false,
+        "seconds": 120,
+        "aero": 2,
+        "atmosphere": "MSIS21",
+        "torque": 1.0,
+        "capacity": 3.0,
+        "fill": 75.0,
+        "rod": 0.2,
+        "control": "对地保持  ·  传感器反馈",
+        "seed": 20240509,
+        "detail": 0,
+        "nadir": true,
+        "gps": true
+      },
+      "lan": 80.22731834185446,
+      "phase": 356.3223800124952,
+      "uncertainty": "sample",
+      "extra": [
+        "-Sample"
+      ]
+    },
+    "night": {
+      "goal": "300 km 逆行轨道，地影段 120 秒核验电力、热平衡与弱气动力。",
+      "plan": {
+        "profile": "KSP-RO",
+        "km": 300.0,
+        "apo": 300.0,
+        "inc": 96.7,
+        "region": "custom",
+        "lat": -18.0,
+        "lon": 175.0,
+        "epoch": 2315044800,
+        "down": false,
+        "seconds": 120,
+        "aero": 2,
+        "atmosphere": "MSIS21",
+        "torque": 1.0,
+        "capacity": 3.0,
+        "fill": 75.0,
+        "rod": 0.2,
+        "control": "对地保持  ·  传感器反馈",
+        "seed": 20240509,
+        "detail": 0,
+        "nadir": true,
+        "gps": true
+      },
+      "lan": 222.47361428513634,
+      "phase": 338.38506333429876,
+      "uncertainty": "nominal",
+      "extra": []
+    }
+  },
+  "rocket": "KSP-RO 同一目录，火箭沙盒，核对非生涯、配件、航天中心、启动与退出。检查 KIU 分包可见性、样例 706 处引用、Firefly 与 TUFX 装载。不以进太空中心替代发射试验。",
+  "checks": {
+    "continuous_screen": {
+      "work_ratio_lt": 0.005,
+      "orbit_momentum_ratio_lt": 0.005,
+      "attitude_momentum_ratio_lt": 0.002
+    },
+    "discrete_screen": {
+      "orbit_schemes": [
+        "central_half",
+        "radial_average"
+      ],
+      "work_ratio_lt": 0.005,
+      "orbit_momentum_ratio_lt": 0.005,
+      "attitude_scheme": "end",
+      "attitude_momentum_ratio_lt": 0.002
+    },
+    "independent_limits": {
+      "relative_baseline": "neutral work / peak angular impulse",
+      "body_dt_s": 0.02,
+      "energy_account_W_lt": 1e-06,
+      "fake_neutral_factor": [
+        0,
+        2
+      ],
+      "expected_no_ground_truth_in_observations": true
+    },
+    "preserve": "并列保存连续与离散两套检查。异常、截断或重试须说明原因。不得把重放一致性写作实测精度。",
+    "independent_brahe": {
+      "short": {
+        "position_m": 3.0,
+        "velocity_mps": 0.03,
+        "step_delta_m": 0.08,
+        "step_delta_mps": 0.002,
+        "eop_frobenius": 1e-08
+      },
+      "lap": {
+        "position_m": 150.0,
+        "velocity_mps": 0.25,
+        "step_delta_m": 2.0,
+        "step_delta_mps": 0.005,
+        "eop_frobenius": 1e-08
+      }
+    },
+    "lap": {
+      "orbital_work": 0.005,
+      "orbital_h": 0.005,
+      "body_h": 0.002,
+      "nadir_deg": 1.0,
+      "rate_error_radps": 0.01
+    },
+    "primary": "以离散步长核对作为 13 版验收条件，保留连续积分作为敏感性报告。两种轨道修正须同时合格，姿态以步末角速度积分。",
+    "gnss": {
+      "gap_open_s": [
+        30,
+        90
+      ],
+      "delivered": 13,
+      "missing": 11,
+      "contract": 8,
+      "images": 29
+    },
+    "desk": {
+      "fields": 318,
+      "channels": 539,
+      "load_save": "isolated round trip"
+    }
+  },
+  "lap": {
+    "plan": {
+      "profile": "KSP-RO",
+      "km": 225.0,
+      "apo": 225.0,
+      "inc": 51.6,
+      "region": "strait",
+      "lat": 36.05,
+      "lon": -5.45,
+      "epoch": 2314872000,
+      "down": false,
+      "seconds": 5900,
+      "aero": 2,
+      "atmosphere": "MSIS21",
+      "torque": 1.0,
+      "capacity": 3.0,
+      "fill": 0.0,
+      "rod": 0.2,
+      "control": "对地保持  ·  传感器反馈",
+      "seed": 20240509,
+      "detail": -1,
+      "nadir": false,
+      "gps": true
+    },
+    "lan": 7.109435829117402,
+    "phase": 44.86559584952976,
+    "uncertainty": "nominal",
+    "extra": [
+      "-Lap",
+      "-BatchRate",
+      "8"
+    ],
+    "goal": "225 km、51.6°、对地保持运行至一整圈。记录 20 毫秒物理步，按模拟时钟核对。无外接控制回调。"
+  }
+}
