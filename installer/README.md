@@ -1,6 +1,6 @@
 # 安装器和复核
 
-玩家直接使用同一 Release 下的 `VLEO-Setup-13.exe`。本页供审阅、排障与构建时使用。安装不需要提升权限。如 Windows 提示发行者未知，请先确认来源和哈希。不要关闭系统防护。
+玩家直接使用同一 Release 下的 `VLEO-Setup-13.0.1.exe`。本页供审阅、排障与构建时使用。安装不需要提升权限。如 Windows 提示发行者未知，请先确认来源和哈希。不要关闭系统防护。
 
 ## 取件和装配流程
 
@@ -17,7 +17,7 @@
 | [sources.json](sources.json) | 115 个外部输入的 URL、大小和 SHA-256，模组元数据来自指定 CKAN 版本或作者发行包 |
 | [native.json](native.json) | 本机构建的输入、取用的上游成员和 75 个目标文件 |
 | [catalog.tsv.gz](catalog.tsv.gz) | 供程序加载的固定清单。解压后是 UTF-8 制表符文本 |
-| [release-assets.sha256](release-assets.sha256) | 8 个 GitHub 配套包的哈希。安装程序自身由实际 Release 的 `SHA256SUMS.txt` 核对 |
+| [release-assets.sha256](release-assets.sha256) | 8 个 GitHub 配套包的哈希。安装程序自身由实际 Release 的 `VLEO-Setup-13.0.1.exe.sha256` 核对 |
 | [audit.py](audit.py) | 只读检查器，要求 Python 3.11 或更新版本。安装后也可使用随附 Python |
 
 在仓库根目录检查清单。第二条附加本地文件和全量初始安装检查，示例路径按实际位置替换。
@@ -34,7 +34,7 @@ D:\VLEO-13\runtime\python.exe -I -B -X utf8 .\installer\audit.py --assets D:\Rel
 仅在 Windows PowerShell 5.1 下执行。使用系统的 .NET Framework 4.8 C# 编译器。将命令中的 `OWNER/REPO` 改为实际的公开仓库，目标文件需要尚不存在。编译不会上传任何内容。
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\installer\build.ps1 -Repository OWNER/REPO -Destination D:\Release\VLEO-Setup-13.exe
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\installer\build.ps1 -Repository OWNER/REPO -Destination D:\Release\VLEO-Setup-13.0.1.exe
 ```
 
 程序在编译时绑定仓库与标签 `v13.0.0`。发布时 8 个配套文件取自相同内容版本的归档。源码仓库可独立构建安装程序，配套贴图、上游数据和二进制运行库另按各自条件获取。更改某一包的内容时也应更新对应的校验清单、文件映射和标签，并重新做全量装配测试。
@@ -50,6 +50,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\installer\build.ps1 -R
 - 同一目标已有完整安装时拒绝覆盖。新版本使用独立目录，避免丢失用户的控制器、航次和存档。卸载前请备份这些内容。
 
 ## 网络与故障
+
+安装器 13.0.1 与环境 v13.0.0 共用同一份 25,015 项文件清单。对超时、握手失败、连接中断和短传等临时错误，每个文件最多尝试 16 次，界面会显示重试进度。可随时取消，稍后选择原目标继续。证书校验错误、文件指纹不符和 HTTP 错误仍使用原有较短的重试上限。安装器不跳过 TLS 证书或文件哈希检查。
 
 安装器调用系统 curl，只接受 HTTPS 地址。可用系统代理或标准 HTTPS_PROXY 环境变量。连接中断会按已完成字节尝试续传，服务器不支持时可能需要重下该文件。出现内容指纹变化时，请核实上游归档是否仍是同一版本。发行者可补充经过核验的原作者下载地址。不要为通过安装而关闭哈希检查。
 

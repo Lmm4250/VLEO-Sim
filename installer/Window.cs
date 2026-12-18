@@ -44,7 +44,7 @@ namespace VleoSetup {
     public Window(Catalog c){
         cat=c;
         AutoScaleDimensions=new SizeF(96,96);AutoScaleMode=AutoScaleMode.Dpi;
-        Text="VLEO Sim 13  ·  一键安装";BackColor=Color.White;
+        Text="VLEO Sim 13  ·  安装器 13.0.1";BackColor=Color.White;
         StartPosition=FormStartPosition.CenterScreen;FormBorderStyle=FormBorderStyle.FixedSingle;
         MaximizeBox=false;ClientSize=new Size(722,540);DoubleBuffered=true;Font=F(10,false);
         var header=Add(new Panel{BackColor=ink},0,0,722,100);

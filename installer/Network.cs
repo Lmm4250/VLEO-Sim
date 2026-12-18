@@ -39,11 +39,23 @@ namespace VleoSetup {
         }catch(Exception){}
         return "";
     }
-    string Fetch(Part a,string address,string work,Action<long,string> report){
+    // Only transport failures get extra attempts. Content, trust and HTTP
+    // failures keep the short limit. Every completed archive still requires SHA-256.
+    static bool Transient(string error){
+        switch(error){
+            case "curl 5":case "curl 6":case "curl 7":case "curl 16":
+            case "curl 18":case "curl 28":case "curl 35":case "curl 52":
+            case "curl 55":case "curl 56":case "curl 92":return true;
+            default:return false;
+        }
+    }
+    string Fetch(Part a,string address,string work,int turn,Action<long,string> report){
         string exe=Path.Combine(Environment.SystemDirectory,"curl.exe");
         if(!File.Exists(exe))throw new IOException("系统缺少 curl.exe，请使用已更新的 Windows 10 或 11 x64。");
         Disk.NoLink(work);
-        var args="-q -fsSL --proto =https --proto-redir =https --max-redirs 12 --connect-timeout 24 --speed-time 65 --speed-limit 512 --max-filesize "+
+        // Give slow endpoints a full handshake window on the first and every fourth attempt.
+        string connect=turn==0 || (turn+1)%4==0?"24":"10";
+        var args="-q -fsSL --proto =https --proto-redir =https --max-redirs 12 --connect-timeout "+connect+" --speed-time 65 --speed-limit 512 --max-filesize "+
             a.Size+" -A \"VLEOSim-13/1.0 (Windows x64, academic use)\" "+(address.Contains("drive.usercontent.google.com")?"-H \"Accept: application/octet-stream\" ":"")+"--continue-at -"+ProxyOption(address)+" --output \""+work+"\" \""+address+"\"";
         var info=new ProcessStartInfo(exe,args){UseShellExecute=false,CreateNoWindow=true,WorkingDirectory=cache,RedirectStandardError=true,RedirectStandardOutput=true};
         info.EnvironmentVariables["TEMP"]=cache; info.EnvironmentVariables["TMP"]=cache;
@@ -83,11 +95,16 @@ namespace VleoSetup {
         Disk.NoLink(part);
         if(Disk.Same(part,a.Size,a.Hash,stop))return part;
         if(opts.Offline || a.Links.Length==0)throw new IOException(cause+(a.Own && a.Links.Length==0?"当前程序未绑定仓库。请从 Release 取得正式安装器，或把配套文件放在安装器旁边。":"离线包缺失。")+" 需要 "+a.Name+"，SHA-256 "+a.Hash);
-        for(int turn=0;turn<Math.Max(3,a.Links.Length*2);turn++){
+        int normalLimit=Math.Max(3,a.Links.Length*2);
+        int totalLimit=Math.Max(16,normalLimit),normalFailures=0;
+        for(int turn=0;turn<totalLimit;turn++){
             stop.ThrowIfCancellationRequested();
             if(File.Exists(part)&&new FileInfo(part).Length>=a.Size)Drop(a,part);
             string url=a.Links[turn%a.Links.Length];
-            string problem=Fetch(a,url,part,report);
+            string counter=turn==0?"":"  ·  第 "+(turn+1)+" 次尝试";
+            string problem=Fetch(a,url,part,turn,delegate(long len,string hint){
+                report(len,hint+counter);
+            });
             if(File.Exists(part)&&new FileInfo(part).Length==a.Size){
                 report(a.Size,"检查 SHA-256");
                 if(Disk.Same(part,a.Size,a.Hash,stop))return part;
@@ -98,7 +115,13 @@ namespace VleoSetup {
                 Drop(a,part);
             }
             cause=problem+" · "+new Uri(url).Host;
-            if(stop.WaitHandle.WaitOne(800*(turn+1)))stop.ThrowIfCancellationRequested();
+            if(!Transient(problem) && ++normalFailures>=normalLimit)break;
+            if(turn+1>=totalLimit)break;
+            int delay=Math.Min(4000,800*(turn+1));
+            Disk.NoLink(part);
+            long done=File.Exists(part)?new FileInfo(part).Length:0;
+            report(done,"正在重试  ·  "+cause);
+            if(stop.WaitHandle.WaitOne(delay))stop.ThrowIfCancellationRequested();
         }
         throw new IOException(a.Name+" 下载未成功（"+cause+"）。\r\n请检查网络或代理，重新点安装即可续传。也可把对应原包命名为 "+a.Name+" 放在安装器旁。需要的 SHA-256 为 "+a.Hash+"。");
     }
